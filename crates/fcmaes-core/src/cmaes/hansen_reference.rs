@@ -11,11 +11,7 @@ use super::{
 };
 use crate::fitness::{Fitness, NAN_REPLACEMENT, Objective};
 use coordinates::Coordinates;
-#[cfg(any(unix, windows))]
-use cpu_time::ProcessTime as Clock;
 use random::Random;
-#[cfg(not(any(unix, windows)))]
-use std::time::Instant as Clock;
 
 struct Parameters {
     weights: Vec<f64>,
@@ -118,8 +114,6 @@ pub(super) struct HansenReferenceCmaes {
     axes: Vec<f64>,
     eigenvalue_range: (f64, f64),
     last_refresh: i32,
-    clock: Clock,
-    basis_time: f64,
     raw: Vec<f64>,
     decoded: Vec<f64>,
     pending: bool,
@@ -206,8 +200,6 @@ impl HansenReferenceCmaes {
             axes,
             eigenvalue_range: (min_axis * min_axis, max_axis * max_axis),
             last_refresh: 0,
-            clock: Clock::now(),
-            basis_time: 0.0,
             raw: vec![0.0; dim * population],
             decoded: vec![0.0; dim * population],
             pending: false,
@@ -234,16 +226,18 @@ impl HansenReferenceCmaes {
         self.stop
     }
 
+    // The reference also skips a due refresh while its eigendecompositions
+    // exceed 20% of the process CPU time (`maxTimeFractionForEigendecompostion`
+    // 0.2). That gate makes seeded runs depend on timing, so this port refreshes
+    // on the generation rule alone, as the reference does with the fraction
+    // set to 1.
     fn refresh_basis(&mut self) -> bool {
         if self.last_refresh == self.iterations
             || f64::from(self.iterations)
                 < f64::from(self.last_refresh) + self.parameters.refresh_interval
-            || (self.basis_time > 0.0002
-                && self.basis_time > 0.20 * self.clock.elapsed().as_secs_f64())
         {
             return true;
         }
-        let began = Clock::now();
         for (i, row) in self.covariance.iter().enumerate() {
             for (j, &value) in row.iter().enumerate() {
                 self.basis[i][j] = value;
@@ -254,7 +248,6 @@ impl HansenReferenceCmaes {
             self.stop = 6;
             return false;
         }
-        self.basis_time += began.elapsed().as_secs_f64();
         self.eigenvalue_range = bounds(&self.axes);
         for axis in &mut self.axes {
             *axis = axis.sqrt();

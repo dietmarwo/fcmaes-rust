@@ -78,3 +78,71 @@ fn hansen_reference_serial_and_external_evaluation_agree() {
     assert_eq!(got.y, result.y);
     assert_eq!(got.evaluations, result.evaluations);
 }
+
+fn ellipsoid(x: &[f64]) -> f64 {
+    let n = x.len() as f64;
+    x.iter()
+        .enumerate()
+        .map(|(i, v)| 1e6f64.powf(i as f64 / (n - 1.0)) * v * v)
+        .sum()
+}
+
+#[test]
+fn hansen_reference_seeded_runs_repeat() {
+    // c-cmaes skips a due eigendecomposition while these exceed 20% of the
+    // CPU time. On a cheap objective that gate made equal seeds diverge; the
+    // port refreshes on the generation rule alone.
+    let run = |workers| {
+        let mut fit = Fitness::bounded(10, 1, &[-5.0; 10], &[5.0; 10]);
+        fit.set_normalize(true);
+        let params = CmaesParams {
+            hansen_reference: true,
+            seed: 5,
+            max_evaluations: 20_000,
+            ..Default::default()
+        };
+        Cmaes::new(fit, &[0.5; 10], &[0.3], &params).optimize(&ellipsoid, workers)
+    };
+    let first = run(1);
+    assert!(first.iterations > 200);
+    for other in [run(1), run(2)] {
+        assert_eq!(other.x, first.x);
+        assert_eq!(other.y, first.y);
+        assert_eq!(other.evaluations, first.evaluations);
+        assert_eq!(other.stop, first.stop);
+    }
+}
+
+#[test]
+fn hansen_reference_reports_active_stop_codes() {
+    fn stop(objective: fn(&[f64]) -> f64, guess: f64, sigma: f64) -> i32 {
+        let params = CmaesParams {
+            hansen_reference: true,
+            seed: 11,
+            ..Default::default()
+        };
+        let mut opt = Cmaes::new(
+            Fitness::new(5, 1, vec![], vec![]),
+            &[guess; 5],
+            &[sigma],
+            &params,
+        );
+        let result = opt.optimize(&objective, 1);
+        assert!(result.evaluations < 900 * 64);
+        result.stop
+    }
+    // TolUpX: a linear slope makes the step size grow a thousandfold.
+    assert_eq!(stop(|x| x.iter().sum(), 0.5, 1e-3), 3);
+    // Condition limit of the reference, about 9e12.
+    let ill = |x: &[f64]| -> f64 {
+        x.iter()
+            .enumerate()
+            .map(|(i, v)| 1e14f64.powf(i as f64 / 4.0) * v * v)
+            .sum()
+    };
+    assert_eq!(stop(ill, 0.5, 0.3), 6);
+    // NoEffectCoordinate: the optimum near 1e6 has no flat region before the
+    // steps fall below the resolution of the mean.
+    let far = |x: &[f64]| -> f64 { 1e30 * x.iter().map(|v| (v - 1e6) * (v - 1e6)).sum::<f64>() };
+    assert_eq!(stop(far, 1e6 + 1.0, 0.3), 2);
+}
