@@ -43,6 +43,10 @@ has its own section. Round 4
 follows up its one positive finding, ARRDE on the truss, at one and four
 million evaluations.
 
+A third source, the
+[high-dimensional benchmark](#the-high-dimensional-benchmark), covers 120
+to 6,392 variables, where the rounds stop at 171.
+
 *Mean rank* below is the average rank among the twelve solvers of a round
 (1 is best). *Best in n cells* counts the cells in which an optimizer has the
 lowest median among the core optimizers.
@@ -55,7 +59,7 @@ lowest median among the core optimizers.
 | DE | 4.13, 10 of 26 | 5.6, 2 of 10 | Best single optimizer; best in 8 of 13 single-run cells of round 1. |
 | BiteOpt | 5.02, 4 of 26 | 8.1, 0 of 10 | Strong with small run budgets: three of its four best cells are restarts of 2,000 to 25,000 evaluations. Behind at 100,000 evaluations per run. |
 | Active CMA-ES | 7.38, 3 of 26 | 6.6, 1 of 10 | Best core optimizer on Tandem under restarts in both rounds, and the second stage of the sequences in those rounds. |
-| CR-FM-NES | 6.79, 0 of 26 | 8.0, 0 of 10 | Never the best here. Its purpose, high-dimensional problems, is outside this benchmark (114 variables at most). |
+| CR-FM-NES | 6.79, 0 of 26 | 8.0, 0 of 10 | Never the best here, on 114 variables at most. On high-dimensional problems, its purpose, it had the best median on two of eight applications; see [the high-dimensional benchmark](#the-high-dimensional-benchmark). |
 | Dual Annealing | 8.08, 3 of 26 | 9.1, 1 of 10 | A specialist: best core optimizer in three of the six Lennard-Jones cells, where its gradient-based local search fits the smooth landscape, and last on average. |
 | jSO | as a candidate, see below | as a candidate, see below | Included as a first stage before CMA-ES, beside DE. |
 | PGPE | not run | not run | Targets high-dimensional noisy policy search, which this benchmark does not contain. |
@@ -410,6 +414,48 @@ of 90 ms and tails above a second, fcmaes CMA-ES and its IPOP and BIPOP
 variants each lost one of five screening runs to the deadline. The cause is
 not established.
 
+## The high-dimensional benchmark
+
+The [high-dimensional benchmark](../benchmarks/high-dimensional/README.md)
+ran the Rust ask/tell optimizers on eight applications:
+
+- economic dispatch with 120 and 216 variables;
+- MOPTA08 with 124 variables;
+- Earth–Mars transfers with 153 and 303 variables;
+- CORT radiotherapy with 418 variables;
+- MuJoCo Ant with 888 and Humanoid with 6,392 variables.
+
+Each setting ran three best-of-eight teams with 256 to 4,960 evaluations
+per retry. Best medians, with the five default-population settings and the
+two population variants (active CMA-ES at Hansen's population, BiteOpt at
+64):
+
+| Application | Best median, default populations | Best median, all seven |
+|---|---|---|
+| Dispatch, 5 and 10 units | CR-FM-NES | CR-FM-NES |
+| MOPTA08 | BiteOpt and reference CMA-ES, tied | BiteOpt 64 |
+| Earth–Mars, 50 and 100 segments | DE | BiteOpt 64 |
+| CORT TG119 | reference CMA-ES | reference CMA-ES |
+| Ant | all tied at the start policy | BiteOpt 64 |
+| Humanoid | active CMA-ES, 0.9 ahead of the reference mode | active CMA-ES |
+
+It supports three statements:
+
+- **CR-FM-NES and the reference mode are the first candidates in high
+  dimension.** CR-FM-NES finished first in all three teams on both dispatch
+  cases, the reference mode in all three on CORT. CR-FM-NES also costs 6 to 20 µs of optimizer time per candidate
+  up to 418 variables; the CMA-ES modes cost 68 to 3,857 µs.
+- **The CMA-ES mode cannot be chosen by dimension.** The reference mode won
+  all three teams against active CMA-ES on CORT, MOPTA08 and the ten-unit
+  dispatch, and lost all three on both transfers and the five-unit
+  dispatch.
+- **BiteOpt's automatic population, 9 + 3d, is too large for small
+  budgets.** Capped at 64 it improved the median on all seven applications
+  where both ran, and it was the only setting that left Ant's start policy.
+
+Nothing in core changes. The advice is in
+[Choosing an optimizer](choosing-an-optimizer.md#6-is-the-candidate-naturally-a-bounded-real-vector).
+
 ## CMA-ES and the bounds
 
 Active CMA-ES moves a sample that leaves the box onto the bounds. How it
@@ -480,7 +526,9 @@ throughout the run.
   Round 4 has jSO→CMA with both settings. The comparison of the bound
   modes rests on four problems of this repository and on two studies whose
   records are kept elsewhere.
-- **Not covered by the rounds.** Noisy objectives, more than 171 variables,
+- **Not covered by the rounds.** Noisy objectives, more than 171 variables
+  (the high-dimensional benchmark covers 120 to 6,392, with three teams per
+  setting and one budget per application),
   multi-objective optimization, coordinated retry. The coordinated test of
   jSO→CMA has one coordinator setting, one budget (300 retries) and GTOP
   problems only; with 20 runs per arm it can miss a small advantage.

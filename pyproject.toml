@@ -57,6 +57,7 @@ strip = true
 testpaths = [
     "crates/fcmaes-py/python_tests",
     "examples/python",
+    "examples/high_dimensional",
 ]
 
 [tool.maturin.generate-ci.github]

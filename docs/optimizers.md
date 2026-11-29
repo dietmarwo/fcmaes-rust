@@ -295,7 +295,13 @@ Mode defaults use `CmaesParams::DEFAULT_POPULATION` and
 The [IEA Wind Task 37 example](../examples/wind_farm/README.md) demonstrates the two
 modes with a fixed evaluation cap and eight parallel retries; the
 [Hansen reference benchmark](../benchmarks/hansen-reference/README.md) has its
-results and the comparison with unmodified c-cmaes.
+results and the comparison with unmodified c-cmaes. On the eight
+applications of the
+[high-dimensional benchmark](../benchmarks/high-dimensional/README.md)
+(120 to 6,392 variables) the reference mode beat active CMA-ES in every team
+on CORT, MOPTA08 and the ten-unit dispatch and lost in every team on the
+Earth–Mars transfers and the five-unit dispatch. Try both modes on a
+high-dimensional problem.
 [Reference source and attribution](../crates/fcmaes-core/NOTICE.cmaes)
 
 ## CR-FM-NES
@@ -309,7 +315,10 @@ let result = optimizer.optimize_batch(|rows| {
 ```
 
 Defaults include population 32, 100,000 evaluations, penalty coefficient
-`1e5`, and constraint-violation handling enabled. `ask_pop` returns decoded,
+`1e5`, and constraint-violation handling enabled. With that population it
+had the best median on both CEC 2011 dispatch cases (120 and 216 variables)
+of the [high-dimensional benchmark](../benchmarks/high-dimensional/README.md),
+at 6 to 20 µs of optimizer time per candidate up to 418 variables. `ask_pop` returns decoded,
 in-bound rows; `tell_pop` consumes exactly one value per row and rejects
 any other length or a call without a pending `ask_pop` (`try_tell_pop`
 returns the error instead of panicking).
