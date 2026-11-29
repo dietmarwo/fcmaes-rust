@@ -245,12 +245,39 @@ genotype-aware evolutionary framework or a domain-specific search.
 
 Dimension also changes the viable algorithm and budget. Full-covariance
 CMA-ES work grows roughly quadratically with dimension, and every population
-method needs enough evaluations to learn across all coordinates. Within
-`fcmaes-rust`, CR-FM-NES and PGPE are candidates when a full covariance is
-unattractive. The
+method needs enough evaluations to learn across all coordinates.
+
+**For high-dimensional problems, from about a hundred variables, try
+CR-FM-NES and CMA-ES with `hansen_reference=true` first** (Rust
+`CmaesParams::hansen_reference`, Python `hansen_reference=True`). The
+[high-dimensional benchmark](../benchmarks/high-dimensional/README.md)
+compared seven settings on eight applications with 120 to 6,392 variables
+and 256 to 4,960 evaluations per retry, in three best-of-eight teams each:
+
+- **CR-FM-NES** had the best median on both CEC 2011 dispatch cases. Its
+  optimizer time per candidate was 6 to 20 µs up to 418 variables, against
+  68 to 3,857 µs for the two CMA-ES modes, which matters when the objective
+  is cheap.
+- **The reference mode** (`hansen_reference=true`) had the best median on
+  the 418-variable CORT radiotherapy case, a loss of 0.072 against 0.215 for
+  active CMA-ES. It also beat active CMA-ES in all three teams on MOPTA08
+  and on the ten-unit dispatch. The
+  [wind-farm example](../examples/wind_farm/README.md) is a second case where
+  it helps.
+
+Keep a third baseline, because neither wins everywhere. DE led the
+default-population settings on the two Earth–Mars transfers, where active
+CMA-ES beat the reference mode in every team. BiteOpt with its population
+capped (`popsize=64`) had the best median of all seven settings on MOPTA08,
+both transfers and MuJoCo Ant; its automatic population of 9 + 3d is too
+large for such budgets. Dimension alone does not pick the CMA-ES mode, and
+three teams are screening precision: compare the candidates on your own
+problem.
+
+PGPE is a further candidate when a full covariance is unattractive. The
 [neural-controller tutorial](../tutorials/neural-controller-policy-search/)
-compares both on a 118-parameter fixed-topology policy with randomized
-rollouts. For extremely large differentiable models, gradients and
+compares it with CR-FM-NES on a 118-parameter fixed-topology policy with
+randomized rollouts. For extremely large differentiable models, gradients and
 problem-specific parameterizations are usually the more important advantage.
 
 ### 7. Is hard real-time or `no_std` execution required?
@@ -418,6 +445,7 @@ These are results from the earlier Python library, not from this project.
 | Hard real-time smooth constrained control | A purpose-built solver such as `optimization-engine` |
 | Variable-length programs, graphs, or topologies | A genotype-aware evolutionary framework |
 | Nonsmooth, noisy, multimodal, bounded scalar objective | `fcmaes-rust` scalar optimizer plus retry |
+| The same with about a hundred variables or more | `fcmaes-rust` CR-FM-NES and CMA-ES with `hansen_reference=true`; BiteOpt with `popsize=64` as a third baseline |
 | Pareto set from bounded black-box objectives | `fcmaes-rust` MODE or weighted retry |
 | Behaviorally diverse repertoire | `fcmaes-rust` CVT-MAP-Elites and Diversifier |
 

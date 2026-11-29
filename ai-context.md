@@ -394,8 +394,13 @@ counters differ between solvers; never compare or add them across profiles.
      retry that converges early leaves its budget unspent; in
      `fcmaes.retry/1`, `restarts: ipop` or `bipop` spends it on restarts.
      Compare that with more plain retries at the same total budget.
-   - Use CR-FM-NES for higher-dimensional continuous distribution search where
-     a full CMA covariance update is unattractive.
+   - From about a hundred variables, try CR-FM-NES and CMA-ES with
+     `hansen_reference=true` first, with BiteOpt at `popsize=64` as a third
+     baseline. In the
+     [high-dimensional benchmark](benchmarks/high-dimensional/README.md)
+     (120 to 6,392 variables) CR-FM-NES had the best median on dispatch and
+     the reference mode on CORT, but no setting won everywhere. CR-FM-NES
+     also has a much cheaper update than a full CMA covariance.
    - Use PGPE for high-throughput mirrored batches, diagonal distribution
      search, or noisy objectives where rank-based updates help. See the
      fixed-topology

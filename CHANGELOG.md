@@ -9,8 +9,16 @@ phase, with breaking changes called out explicitly.
 ### Added
 
 - Eight [high-dimensional application examples](examples/high_dimensional/README.md)
-  compare Rust BiteOpt, DE, CR-FM-NES and both CMA-ES modes using matched retries.
-
+  (120 to 6,392 variables: CEC 2011 dispatch, MOPTA08, Earth–Mars transfers,
+  CORT TG119, MuJoCo Ant and Humanoid) compare Rust BiteOpt, DE, CR-FM-NES
+  and both CMA-ES modes with matched seeded retries through the Python
+  ask/tell API. The dispatch cases need no downloads and are tested in CI
+  against the CEC 2011 MATLAB functions. Results of three teams per setting:
+  [benchmarks/high-dimensional](benchmarks/high-dimensional/README.md).
+  [Choosing an optimizer](docs/choosing-an-optimizer.md) now recommends
+  CR-FM-NES and CMA-ES with `hansen_reference=true` as the first candidates
+  from about a hundred variables, with BiteOpt at `popsize=64` as a third
+  baseline.
 - CMA-ES accepts `hansen_reference: true` in Rust (`CmaesParams`) and
   `hansen_reference=True` in Python (`optimize_acma`, `ACMA`); the default
   `false` keeps active CMA-ES. The reference is a Rust port of Nikolaus
