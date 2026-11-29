@@ -800,6 +800,13 @@ struct ParStep {
     values: Vec<f64>,
 }
 
+/// SpherOpt rank weights `(1 - i / cycle)^exponent` for one cycle length,
+/// with the reciprocal of their sum.
+///
+/// The cycle length is `ceil(pop_size * eval_fac)` for one of the three
+/// `SpherOpt::EVAL_FACS` (the initial 2.0 is one of them), so each exponent's
+/// list holds at most three entries: 24 weight vectors per SpherOpt. The
+/// values and the left-to-right sum are those the uncached `update` computed.
 struct SpherWeights {
     cycle: i32,
     values: Vec<f64>,
@@ -807,7 +814,6 @@ struct SpherWeights {
 }
 
 impl SpherWeights {
-    // Each exponent sees at most four cycle lengths (initial and adaptive).
     fn for_cycle(entries: &mut Vec<Self>, cycle: i32, size: usize, exponent: f64) -> &Self {
         if let Some(index) = entries.iter().position(|weights| weights.cycle == cycle) {
             return &entries[index];
@@ -830,10 +836,10 @@ impl SpherWeights {
 struct SpherOpt {
     dim: usize,
     pop_size: usize,
-    center_weights: [Vec<SpherWeights>; 4],
-    radius_weights: [Vec<SpherWeights>; 4],
-    trial: Vec<f64>,
-    params: Vec<Vec<f64>>, // sorted ascending by cost
+    center_weights: [Vec<SpherWeights>; 4], // per WCENT exponent
+    radius_weights: [Vec<SpherWeights>; 4], // per WRAD exponent
+    trial: Vec<f64>,                        // normalized point of the current step
+    params: Vec<Vec<f64>>,                  // sorted ascending by cost
     costs: Vec<f64>,
     cur_pop_pos: usize,
     cent: Vec<f64>,
@@ -945,6 +951,8 @@ impl SpherOpt {
         self.costs[p] = cost;
     }
 
+    /// One step. `new_values` is a reusable buffer; it returns, resized to the
+    /// dimension and holding the evaluated point, in `ParStep::values`.
     fn optimize(
         &mut self,
         rnd: &mut BiteRnd,
@@ -1018,24 +1026,25 @@ impl SpherOpt {
         self.sels[idx].select(rnd)
     }
 
+    const WCENT: [f64; 4] = [4.5, 6.0, 7.5, 10.0];
+    const WRAD: [f64; 4] = [14.0, 16.0, 18.0, 20.0];
+    const EVAL_FACS: [f64; 3] = [2.1, 2.0, 1.9];
+
     fn update(&mut self, rnd: &mut BiteRnd) {
-        const WCENT: [f64; 4] = [4.5, 6.0, 7.5, 10.0];
-        const WRAD: [f64; 4] = [14.0, 16.0, 18.0, 20.0];
-        const EVAL_FACS: [f64; 3] = [2.1, 2.0, 1.9];
         let center_index = self.sel(0, rnd) as usize;
         let radius_index = self.sel(1, rnd) as usize;
-        self.eval_fac = EVAL_FACS[self.sel(2, rnd) as usize];
+        self.eval_fac = Self::EVAL_FACS[self.sel(2, rnd) as usize];
         let center_weights = SpherWeights::for_cycle(
             &mut self.center_weights[center_index],
             self.curem,
             self.pop_size,
-            WCENT[center_index],
+            Self::WCENT[center_index],
         );
         let radius_weights = SpherWeights::for_cycle(
             &mut self.radius_weights[radius_index],
             self.curem,
             self.pop_size,
-            WRAD[radius_index],
+            Self::WRAD[radius_index],
         );
         let wc = &center_weights.values;
         let s1 = center_weights.inverse_sum;
@@ -1096,6 +1105,13 @@ enum NmState {
     Reduction,
 }
 
+/// The trial point that replaces the highest simplex vertex.
+#[derive(Clone, Copy)]
+enum NmTrial {
+    X1,
+    X2,
+}
+
 impl NMSeqOpt {
     fn new(dim: usize, min_values: Vec<f64>, diff_values: Vec<f64>) -> Self {
         let m = (dim + 1) * 4;
@@ -1139,7 +1155,6 @@ impl NMSeqOpt {
             }
         }
         self.xlo = 0;
-        let base = self.x[0].clone();
         if radius <= 0.0 {
             for j in 1..self.m {
                 for i in 0..self.n {
@@ -1148,9 +1163,11 @@ impl NMSeqOpt {
             }
         } else {
             let sd = 0.25 * radius;
-            for j in 1..self.m {
+            let (first, rest) = self.x.split_at_mut(1);
+            let base = &first[0];
+            for xj in rest {
                 for i in 0..self.n {
-                    self.x[j][i] = base[i] + self.diff_values[i] * rnd.get_gaussian() * sd;
+                    xj[i] = base[i] + self.diff_values[i] * rnd.get_gaussian() * sd;
                 }
             }
         }
@@ -1159,17 +1176,20 @@ impl NMSeqOpt {
         self.cur_pop_pos = 0;
     }
 
-    fn eval(&mut self, rnd: &mut BiteRnd, params: &[f64], obj: &dyn Objective) -> (f64, Vec<f64>) {
-        let mut nv = vec![0.0; self.n];
+    /// Reflect `point` into the box and write it to `values`.
+    fn wrap_into(&self, rnd: &mut BiteRnd, point: &[f64], values: &mut [f64]) {
         for i in 0..self.n {
-            nv[i] = wrap_param_real(rnd, params[i], self.min_values[i], self.diff_values[i]);
+            values[i] = wrap_param_real(rnd, point[i], self.min_values[i], self.diff_values[i]);
         }
-        let cost = objective_cost(obj, &nv);
+    }
+
+    fn evaluate(&mut self, obj: &dyn Objective, values: &[f64]) -> f64 {
+        let cost = objective_cost(obj, values);
         if cost <= self.best_cost {
             self.best_cost = cost;
-            self.best_values.copy_from_slice(&nv);
+            self.best_values.copy_from_slice(values);
         }
-        (cost, nv)
+        cost
     }
 
     fn find_hi(&mut self) {
@@ -1187,42 +1207,55 @@ impl NMSeqOpt {
 
     fn calc_cent(&mut self) {
         self.find_hi();
-        let mut xc = vec![0.0; self.n];
+        self.x0.fill(0.0);
         for (j, xj) in self.x.iter().enumerate() {
             if j == self.xhi {
                 continue;
             }
-            for i in 0..self.n {
-                xc[i] += xj[i];
+            for (c, v) in self.x0.iter_mut().zip(xj) {
+                *c += v;
             }
         }
-        for c in xc.iter_mut() {
+        for c in self.x0.iter_mut() {
             *c *= self.m1i;
         }
-        self.x0 = xc;
     }
 
-    fn copy(&mut self, ip: &[f64], cost: f64) {
-        let replaced_index = self.xhi;
-        self.y[replaced_index] = cost;
-        self.x[replaced_index].copy_from_slice(ip);
-        let replacement = self.x[replaced_index].clone();
+    /// Replace the highest vertex by a trial point and update the centroid.
+    fn accept(&mut self, trial: NmTrial, cost: f64) {
+        let replaced = self.xhi;
+        self.y[replaced] = cost;
+        let point = match trial {
+            NmTrial::X1 => &self.x1,
+            NmTrial::X2 => &self.x2,
+        };
+        self.x[replaced].copy_from_slice(point);
         self.find_hi();
-        if replaced_index != self.xhi {
+        if replaced != self.xhi {
+            let hi = self.xhi;
             for i in 0..self.n {
-                self.x0[i] += (replacement[i] - self.x[self.xhi][i]) * self.m1i;
+                self.x0[i] += (self.x[replaced][i] - self.x[hi][i]) * self.m1i;
             }
         }
         self.stall_count = 0;
     }
 
-    fn optimize(&mut self, rnd: &mut BiteRnd, obj: &dyn Objective) -> ParStep {
+    /// One step. `values` is a reusable buffer; it returns, resized to the
+    /// dimension and holding the evaluated point, in `ParStep::values`.
+    fn optimize(
+        &mut self,
+        rnd: &mut BiteRnd,
+        obj: &dyn Objective,
+        mut values: Vec<f64>,
+    ) -> ParStep {
+        values.resize(self.n, 0.0);
         if self.do_init_evals {
-            let xp = self.x[self.cur_pop_pos].clone();
-            let (out_cost, out_values) = self.eval(rnd, &xp, obj);
-            self.y[self.cur_pop_pos] = out_cost;
-            if self.y[self.cur_pop_pos] < self.y[self.xlo] {
-                self.xlo = self.cur_pop_pos;
+            let j = self.cur_pop_pos;
+            self.wrap_into(rnd, &self.x[j], &mut values);
+            let cost = self.evaluate(obj, &values);
+            self.y[j] = cost;
+            if self.y[j] < self.y[self.xlo] {
+                self.xlo = j;
             }
             self.cur_pop_pos += 1;
             if self.cur_pop_pos == self.m {
@@ -1231,34 +1264,30 @@ impl NMSeqOpt {
             }
             return ParStep {
                 stall: 0,
-                cost: out_cost,
-                values: out_values,
+                cost,
+                values,
             };
         }
 
-        let out_cost;
-        let out_values;
+        let cost;
         self.stall_count += 1;
         let sn = 0.5 * self.param_count_i.sqrt();
         let alpha = 1.0;
         let gamma = 1.5 + sn;
         let rho = -0.75 + sn;
         let sigma = 1.0 - sn;
-        let xh = self.x[self.xhi].clone();
+        let hi = self.xhi;
 
         match self.state {
             NmState::Reflection => {
                 for i in 0..self.n {
-                    self.x1[i] = self.x0[i] + alpha * (self.x0[i] - xh[i]);
+                    self.x1[i] = self.x0[i] + alpha * (self.x0[i] - self.x[hi][i]);
                 }
-                let x1 = self.x1.clone();
-                let (c, v) = self.eval(rnd, &x1, obj);
-                self.y1 = c;
-                out_cost = c;
-                out_values = v;
+                self.wrap_into(rnd, &self.x1, &mut values);
+                cost = self.evaluate(obj, &values);
+                self.y1 = cost;
                 if self.y1 > self.y[self.xlo] && self.y1 < self.y[self.xhi2] {
-                    let x1c = self.x1.clone();
-                    self.copy(&x1c, self.y1);
+                    self.accept(NmTrial::X1, self.y1);
                 } else if self.y1 < self.y[self.xlo] {
                     self.state = NmState::Expansion;
                     self.stall_count -= 1;
@@ -1268,36 +1297,29 @@ impl NMSeqOpt {
             }
             NmState::Expansion => {
                 for i in 0..self.n {
-                    self.x2[i] = self.x0[i] + gamma * (self.x0[i] - xh[i]);
+                    self.x2[i] = self.x0[i] + gamma * (self.x0[i] - self.x[hi][i]);
                 }
-                let x2 = self.x2.clone();
-                let (y2, v) = self.eval(rnd, &x2, obj);
-                out_cost = y2;
-                out_values = v;
+                self.wrap_into(rnd, &self.x2, &mut values);
+                cost = self.evaluate(obj, &values);
                 self.xlo = self.xhi;
-                if y2 < self.y1 {
-                    let x2c = self.x2.clone();
-                    self.copy(&x2c, y2);
+                if cost < self.y1 {
+                    self.accept(NmTrial::X2, cost);
                 } else {
-                    let x1c = self.x1.clone();
-                    self.copy(&x1c, self.y1);
+                    self.accept(NmTrial::X1, self.y1);
                 }
                 self.state = NmState::Reflection;
             }
             NmState::Contraction => {
                 for i in 0..self.n {
-                    self.x2[i] = self.x0[i] + rho * (self.x0[i] - xh[i]);
+                    self.x2[i] = self.x0[i] + rho * (self.x0[i] - self.x[hi][i]);
                 }
-                let x2 = self.x2.clone();
-                let (y2, v) = self.eval(rnd, &x2, obj);
-                out_cost = y2;
-                out_values = v;
-                if y2 < self.y[self.xhi] {
-                    if y2 < self.y[self.xlo] {
+                self.wrap_into(rnd, &self.x2, &mut values);
+                cost = self.evaluate(obj, &values);
+                if cost < self.y[self.xhi] {
+                    if cost < self.y[self.xlo] {
                         self.xlo = self.xhi;
                     }
-                    let x2c = self.x2.clone();
-                    self.copy(&x2c, y2);
+                    self.accept(NmTrial::X2, cost);
                     self.state = NmState::Reflection;
                 } else {
                     self.rx = self.xlo;
@@ -1309,17 +1331,16 @@ impl NMSeqOpt {
                 if self.rj == self.rx {
                     self.rj += 1;
                 }
-                let rxv = self.x[self.rx].clone();
+                let (rx, rj) = (self.rx, self.rj);
                 for i in 0..self.n {
-                    self.x[self.rj][i] = rxv[i] + sigma * (self.x[self.rj][i] - rxv[i]);
+                    let base = self.x[rx][i];
+                    self.x[rj][i] = base + sigma * (self.x[rj][i] - base);
                 }
-                let xx = self.x[self.rj].clone();
-                let (c, v) = self.eval(rnd, &xx, obj);
-                self.y[self.rj] = c;
-                out_cost = c;
-                out_values = v;
-                if self.y[self.rj] < self.y[self.xlo] {
-                    self.xlo = self.rj;
+                self.wrap_into(rnd, &self.x[rj], &mut values);
+                cost = self.evaluate(obj, &values);
+                self.y[rj] = cost;
+                if self.y[rj] < self.y[self.xlo] {
+                    self.xlo = rj;
                     self.stall_count = 0;
                 }
                 self.rj += 1;
@@ -1332,8 +1353,8 @@ impl NMSeqOpt {
 
         ParStep {
             stall: self.stall_count,
-            cost: out_cost,
-            values: out_values,
+            cost,
+            values,
         }
     }
 }
@@ -2094,26 +2115,26 @@ impl BiteOpt {
         if self.use_par_opt == 1 {
             self.use_par_opt = self.select(sel::PAR_OPT2);
         }
+        // The evaluated point comes back in the candidate, which returns the
+        // buffer to `real_tmp` when it is recycled.
+        let values = std::mem::take(&mut self.real_tmp);
         let (step, which_pop) = if self.use_par_opt == 0 {
-            let values = std::mem::take(&mut self.real_tmp);
             let step = self.spher.optimize(&mut self.rnd, obj, values);
             if step.stall > 0 {
                 self.use_par_opt = 1;
             }
             if step.stall > self.param_count as i64 * 64 {
-                let best = self.best_values.clone();
-                self.spher.init(&mut self.rnd, Some(&best), 0.5);
+                self.spher.init(&mut self.rnd, Some(&self.best_values), 0.5);
                 self.par_opt_pop.reset_cur_pop_pos();
             }
             (step, 0)
         } else {
-            let step = self.nmseq.optimize(&mut self.rnd, obj);
+            let step = self.nmseq.optimize(&mut self.rnd, obj, values);
             if step.stall > 0 {
                 self.use_par_opt = 0;
             }
             if step.stall > self.param_count as i64 * 16 {
-                let best = self.best_values.clone();
-                self.nmseq.init(&mut self.rnd, Some(&best), 1.0);
+                self.nmseq.init(&mut self.rnd, Some(&self.best_values), 1.0);
                 self.par_opt2_pop.reset_cur_pop_pos();
             }
             (step, 1)
@@ -3239,7 +3260,7 @@ mod tests {
     }
 
     #[test]
-    fn nelder_mead_copy_keeps_centroid_consistent() {
+    fn nelder_mead_accept_keeps_centroid_consistent() {
         let mut nm = NMSeqOpt::new(1, vec![-10.0], vec![20.0]);
         for i in 0..nm.m {
             nm.x[i][0] = i as f64;
@@ -3247,7 +3268,8 @@ mod tests {
         }
         nm.calc_cent();
         assert_eq!(nm.xhi, nm.m - 1);
-        nm.copy(&[-1.0], -1.0);
+        nm.x1[0] = -1.0;
+        nm.accept(NmTrial::X1, -1.0);
 
         let expected =
             nm.x.iter()
@@ -3283,20 +3305,71 @@ mod tests {
         }
     }
 
+    /// With cached rank weights, `update` gives the centroid and radius of
+    /// the direct formula bit for bit, on cache misses and hits. A twin with
+    /// the same seed replays the three selector draws of each update.
     #[test]
-    fn spherical_weights_reuse_each_cycle_length() {
-        let size = 23;
-        let mut entries = Vec::new();
-        for cycle in [46, 49, 44, 49, 46] {
-            let scale = 1.0 / f64::from(cycle);
-            let expected: Vec<_> = (0..size)
-                .map(|i| (1.0 - i as f64 * scale).powf(7.5))
-                .collect();
-            let weights = SpherWeights::for_cycle(&mut entries, cycle, size, 7.5);
-            assert_eq!(weights.values, expected);
-            assert_eq!(weights.inverse_sum, 1.0 / expected.iter().sum::<f64>());
+    fn spher_update_matches_the_uncached_weights() {
+        let (dim, pop) = (5, 19);
+        let mut opt = SpherOpt::new(dim, vec![0.0; dim], vec![1.0; dim], pop);
+        let mut twin = SpherOpt::new(dim, vec![0.0; dim], vec![1.0; dim], pop);
+        let (mut rnd, mut twin_rnd, mut rows) = (BiteRnd::new(5), BiteRnd::new(5), BiteRnd::new(9));
+        opt.init(&mut rnd, None, 1.0);
+        twin.init(&mut twin_rnd, None, 1.0);
+        for update in 0..60 {
+            for row in opt.params.iter_mut() {
+                row.iter_mut().for_each(|v| *v = rows.get());
+            }
+            let cycle = opt.curem;
+            let center_exp = SpherOpt::WCENT[twin.sel(0, &mut twin_rnd) as usize];
+            let radius_exp = SpherOpt::WRAD[twin.sel(1, &mut twin_rnd) as usize];
+            let eval_fac = SpherOpt::EVAL_FACS[twin.sel(2, &mut twin_rnd) as usize];
+            opt.update(&mut rnd);
+
+            let lm = 1.0 / cycle as f64;
+            let (mut wc, mut wr, mut s1, mut s2) = (vec![0.0; pop], vec![0.0; pop], 0.0, 0.0);
+            for i in 0..pop {
+                let l = 1.0 - i as f64 * lm;
+                wc[i] = l.powf(center_exp);
+                s1 += wc[i];
+                wr[i] = l.powf(radius_exp);
+                s2 += wr[i];
+            }
+            s1 = 1.0 / s1;
+            s2 = 1.0 / s2;
+            for j in 0..dim {
+                let mut acc = 0.0;
+                for i in 0..pop {
+                    acc += opt.params[i][j] * wc[i] * s1;
+                }
+                assert_eq!(opt.cent[j].to_bits(), acc.to_bits(), "update {update}");
+            }
+            let mut radius = 0.0;
+            for i in 0..pop {
+                let mut s = 0.0;
+                for j in 0..dim {
+                    let d = opt.params[i][j] - opt.cent[j];
+                    s += d * d;
+                }
+                radius += s * wr[i];
+            }
+            assert_eq!(
+                opt.radius.to_bits(),
+                (radius * s2).sqrt().to_bits(),
+                "update {update}"
+            );
+            assert_eq!(opt.eval_fac, eval_fac);
+            opt.curem = (pop as f64 * opt.eval_fac).ceil() as i32;
+            opt.apply.clear();
+            twin.apply.clear();
         }
-        assert_eq!(entries.len(), 3);
+        let lists = opt.center_weights.iter().chain(&opt.radius_weights);
+        assert!(
+            lists
+                .clone()
+                .all(|list| list.len() <= SpherOpt::EVAL_FACS.len())
+        );
+        assert!(lists.map(Vec::len).sum::<usize>() < 60);
     }
 
     #[test]
@@ -3314,7 +3387,9 @@ mod tests {
         let mut nm = NMSeqOpt::new(3, vec![-5.0; 3], vec![10.0; 3]);
         nm.init(&mut rnd, None, 1.0);
         for _ in 0..2_000 {
-            nm.optimize(&mut rnd, &objective);
+            let step = nm.optimize(&mut rnd, &objective, values);
+            assert_eq!(step.values.len(), 3);
+            values = step.values;
         }
         assert!(nm.best_cost < 1e-8, "nelder-mead: {}", nm.best_cost);
     }
