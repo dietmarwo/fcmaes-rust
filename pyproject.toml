@@ -8,8 +8,8 @@ dynamic = ["version"]
 description = "Native Rust implementation of fast, parallel, gradient-free optimization."
 readme = "python/README.md"
 requires-python = ">=3.11,<3.14"
-license = "MIT"
-license-files = ["LICENSE", "crates/fcmaes-core/NOTICE.fronts", "crates/fcmaes-core/NOTICE.pareto"]
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "crates/fcmaes-core/NOTICE.fronts", "crates/fcmaes-core/NOTICE.pareto", "crates/fcmaes-core/NOTICE.cmaes", "crates/fcmaes-core/LICENSE-APACHE-CMAES"]
 authors = [{ name = "Dietmar Wolz" }]
 keywords = [
     "optimization",

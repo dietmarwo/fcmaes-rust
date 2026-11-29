@@ -36,6 +36,10 @@ use nalgebra::{DMatrix, DVector};
 use crate::fitness::{Fitness, Objective};
 use crate::rng::Rng;
 
+mod hansen_reference;
+
+use hansen_reference::HansenReferenceCmaes;
+
 /// Outcome of an active CMA-ES run.
 #[derive(Clone, Debug)]
 pub struct AcmaResult {
@@ -54,13 +58,18 @@ pub struct AcmaResult {
 /// Tunable inputs for [`Cmaes::new`]. `popsize`/`mu` <= 0 select CMA defaults.
 #[derive(Clone, Debug)]
 pub struct CmaesParams {
-    /// Offspring population size; non-positive values select the CMA-ES default.
+    /// Offspring population size. The mode default is 31 for active CMA-ES
+    /// and dimension-dependent for the Hansen reference. Non-positive values select
+    /// the dimension-dependent population in either mode.
     pub popsize: i32,
     /// Number of selected parents; non-positive values use half the population.
     pub mu: i32,
     /// Evaluation budget, checked before each generation: whole generations
     /// are evaluated, so a run can make up to `popsize - 1` more evaluations.
-    /// The result's `evaluations` field reports the actual count.
+    /// The result's `evaluations` field reports the actual count. The mode
+    /// default is 100,000 for active CMA-ES and `900 * (dim + 3)^2` for
+    /// the Hansen reference. It derives its strategy from that default horizon
+    /// and applies an explicit budget as a runtime cap.
     pub max_evaluations: u64,
     /// Scale applied to numerical termination tolerances.
     pub accuracy: f64,
@@ -94,14 +103,25 @@ pub struct CmaesParams {
     /// when optima lie on or outside the bounds, or when many samples are
     /// clipped throughout the run.
     pub repair_z: bool,
+    /// Use Hansen's original CMA-ES strategy and smooth box transform.
+    /// Positive-only covariance and raw-coordinate adaptation are intrinsic
+    /// to this mode. `repair_z` applies to the active strategy.
+    pub hansen_reference: bool,
+}
+
+impl CmaesParams {
+    /// Select the population default of the chosen strategy.
+    pub const DEFAULT_POPULATION: i32 = i32::MAX;
+    /// Select the evaluation budget default of the chosen strategy.
+    pub const DEFAULT_EVALUATIONS: u64 = u64::MAX - 1;
 }
 
 impl Default for CmaesParams {
     fn default() -> Self {
         Self {
-            popsize: 31,
+            popsize: Self::DEFAULT_POPULATION,
             mu: 0,
-            max_evaluations: 100_000,
+            max_evaluations: Self::DEFAULT_EVALUATIONS,
             accuracy: 1.0,
             stop_fitness: f64::NEG_INFINITY,
             stop_tol_hist_fun: -1.0,
@@ -109,6 +129,7 @@ impl Default for CmaesParams {
             seed: 0,
             runid: 0,
             repair_z: false,
+            hansen_reference: false,
         }
     }
 }
@@ -140,8 +161,168 @@ fn col(m: &DMatrix<f64>, j: usize) -> DVector<f64> {
     DVector::from_iterator(m.nrows(), m.column(j).iter().copied())
 }
 
-/// Stateful active CMA-ES optimizer with serial and ask/tell interfaces.
-pub struct Cmaes {
+/// Stateful CMA-ES with serial, parallel, and ask/tell evaluation.
+pub struct Cmaes(Strategy);
+
+enum Strategy {
+    Active(Box<ActiveCmaes>),
+    HansenReference(Box<HansenReferenceCmaes>),
+}
+
+impl Cmaes {
+    /// Initialize the search around a decoded guess. A single sigma is
+    /// broadcast to all coordinates. Sigma uses the fitness working units.
+    ///
+    /// # Panics
+    ///
+    /// Panics if the guess and fitness dimensions disagree or if the sigma
+    /// slice has neither one value nor one value per coordinate.
+    pub fn new(fitness: Fitness, guess: &[f64], sigma: &[f64], params: &CmaesParams) -> Self {
+        let strategy = if params.hansen_reference {
+            Strategy::HansenReference(Box::new(HansenReferenceCmaes::new(
+                fitness, guess, sigma, params,
+            )))
+        } else {
+            Strategy::Active(Box::new(ActiveCmaes::new(fitness, guess, sigma, params)))
+        };
+        Self(strategy)
+    }
+
+    /// Number of decision variables.
+    pub fn dim(&self) -> usize {
+        match &self.0 {
+            Strategy::Active(s) => s.dim(),
+            Strategy::HansenReference(s) => s.dim(),
+        }
+    }
+
+    /// Number of offspring per generation.
+    pub fn popsize(&self) -> usize {
+        match &self.0 {
+            Strategy::Active(s) => s.popsize(),
+            Strategy::HansenReference(s) => s.popsize(),
+        }
+    }
+
+    /// Termination code, with zero indicating a running distribution.
+    pub fn stop(&self) -> i32 {
+        match &self.0 {
+            Strategy::Active(s) => s.stop(),
+            Strategy::HansenReference(s) => s.stop(),
+        }
+    }
+
+    /// Evaluate complete generations with the requested worker count.
+    pub fn optimize(&mut self, obj: &impl Objective, workers: i32) -> AcmaResult {
+        match &mut self.0 {
+            Strategy::Active(s) => s.optimize(obj, workers),
+            Strategy::HansenReference(s) => s.optimize_until(obj, workers, &|| false),
+        }
+    }
+
+    /// Evaluate complete generations, checking the callback before sampling each batch.
+    pub fn optimize_until(
+        &mut self,
+        obj: &impl Objective,
+        workers: i32,
+        stop: &dyn Fn() -> bool,
+    ) -> AcmaResult {
+        match &mut self.0 {
+            Strategy::Active(s) => s.optimize_until(obj, workers, stop),
+            Strategy::HansenReference(s) => s.optimize_until(obj, workers, stop),
+        }
+    }
+
+    /// Ask for decoded candidates. A new ask replaces the pending batch.
+    pub fn ask(&mut self) -> Vec<Vec<f64>> {
+        match &mut self.0 {
+            Strategy::Active(s) => s.ask(),
+            Strategy::HansenReference(s) => {
+                s.ask_flat();
+                s.population()
+            }
+        }
+    }
+
+    /// Ask for a flat, borrowed buffer of decoded candidates.
+    pub fn ask_flat(&mut self) -> &[f64] {
+        match &mut self.0 {
+            Strategy::Active(s) => s.ask_flat(),
+            Strategy::HansenReference(s) => s.ask_flat(),
+        }
+    }
+
+    /// Tell the scores for the pending population in the order it was asked.
+    ///
+    /// # Panics
+    ///
+    /// Panics if no batch is pending or the count differs from the population size.
+    pub fn tell(&mut self, ys: &[f64]) -> i32 {
+        match &mut self.0 {
+            Strategy::Active(s) => s.tell(ys),
+            Strategy::HansenReference(s) => s.try_tell(ys).expect("invalid CMA-ES tell call"),
+        }
+    }
+
+    /// Fallible tell. An invalid call leaves the pending batch available.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if no ask is pending or the score count is incorrect.
+    pub fn try_tell(&mut self, ys: &[f64]) -> Result<i32, &'static str> {
+        match &mut self.0 {
+            Strategy::Active(s) => s.try_tell(ys),
+            Strategy::HansenReference(s) => s.try_tell(ys),
+        }
+    }
+
+    /// Tell an external population of decoded points with their scores.
+    /// A pending batch, if present, is consumed.
+    ///
+    /// # Panics
+    ///
+    /// Panics for a malformed batch. The Hansen reference also requires finite points
+    /// inside the box when bounds were supplied.
+    pub fn tell_x(&mut self, ys: &[f64], xs: &[Vec<f64>]) -> i32 {
+        match &mut self.0 {
+            Strategy::Active(s) => s.tell_x(ys, xs),
+            Strategy::HansenReference(s) => {
+                s.try_tell_x(ys, xs).expect("invalid CMA-ES tell_x call")
+            }
+        }
+    }
+
+    /// Fallible external-population update. Invalid input leaves the state intact.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error for incorrect shapes. The Hansen reference also rejects nonfinite
+    /// or out-of-bounds supplied points.
+    pub fn try_tell_x(&mut self, ys: &[f64], xs: &[Vec<f64>]) -> Result<i32, &'static str> {
+        match &mut self.0 {
+            Strategy::Active(s) => s.try_tell_x(ys, xs),
+            Strategy::HansenReference(s) => s.try_tell_x(ys, xs),
+        }
+    }
+
+    /// Current decoded population, with one point per row.
+    pub fn population(&self) -> Vec<Vec<f64>> {
+        match &self.0 {
+            Strategy::Active(s) => s.population(),
+            Strategy::HansenReference(s) => s.population(),
+        }
+    }
+
+    /// Current best decoded point and evaluation counts.
+    pub fn result(&self) -> AcmaResult {
+        match &self.0 {
+            Strategy::Active(s) => s.result(),
+            Strategy::HansenReference(s) => s.result(),
+        }
+    }
+}
+
+struct ActiveCmaes {
     fitfun: Fitness,
     rng: Rng,
     dim: usize,
@@ -213,7 +394,7 @@ const CMA_BATCH_LENGTH: &str = "CMA-ES tell batch length must equal popsize";
 const CMA_POINTS: &str = "CMA-ES tell_x needs one decoded point per value";
 const CMA_POINT_WIDTH: &str = "CMA-ES tell_x point width must equal dim";
 
-impl Cmaes {
+impl ActiveCmaes {
     /// Build a CMA-ES optimizer. `guess` is the initial mean, `input_sigma`
     /// the per-coordinate step sizes (length 1 broadcasts to `dim`).
     ///
@@ -226,7 +407,9 @@ impl Cmaes {
         assert_eq!(fitfun.dim(), dim, "fitness dim must match guess");
         fitfun.reset_evaluations();
 
-        let popsize = if p.popsize > 0 {
+        let popsize = if p.popsize == CmaesParams::DEFAULT_POPULATION {
+            31
+        } else if p.popsize > 0 {
             p.popsize as usize
         } else {
             (4.0 + 3.0 * (dim as f64).ln()).floor() as usize
@@ -250,13 +433,18 @@ impl Cmaes {
         weights /= sumw;
         let mueff = sumw * sumw / sumwq;
 
+        let max_evaluations = if p.max_evaluations == CmaesParams::DEFAULT_EVALUATIONS {
+            100_000
+        } else {
+            p.max_evaluations
+        };
         let dimf = dim as f64;
         let cc = (4.0 + mueff / dimf) / (dimf + 4.0 + 2.0 * mueff / dimf);
         let cs = (mueff + 2.0) / (dimf + mueff + 3.0);
         let damps = (1.0 + 2.0 * f64::max(0.0, ((mueff - 1.0) / (dimf + 1.0)).sqrt() - 1.0))
             * f64::max(
                 0.3,
-                1.0 - dimf / (1e-6 + (p.max_evaluations / popsize as u64) as f64),
+                1.0 - dimf / (1e-6 + (max_evaluations / popsize as u64) as f64),
             )
             + cs;
         let ccov1 = 2.0 / ((dimf + 1.3) * (dimf + 1.3) + mueff);
@@ -289,11 +477,11 @@ impl Cmaes {
             p.stop_tol_hist_fun
         };
 
-        Cmaes {
+        ActiveCmaes {
             dim,
             popsize,
             mu,
-            max_evaluations: p.max_evaluations,
+            max_evaluations,
             accuracy: p.accuracy,
             stopfitness: p.stop_fitness,
             stop_tol_upx: 1e3 * sigma,
@@ -963,7 +1151,7 @@ impl Cmaes {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::{ActiveCmaes as Cmaes, *};
 
     #[test]
     fn automatic_gap_reuses_a_fresh_basis_once_and_checks_the_diagonal() {

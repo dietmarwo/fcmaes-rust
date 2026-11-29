@@ -56,6 +56,12 @@ to `tell()`. Automatic CMA-ES covariance refresh can reuse the basis from
 the preceding generation once at dimension 64 or higher, so seeded
 high-dimensional trajectories can differ from earlier releases. See
 [active CMA-ES](docs/optimizers.md#active-cma-es).
+Set `CmaesParams::hansen_reference` or Python `hansen_reference=True` for [Hansen's reference
+strategy](docs/optimizers.md#hansens-reference-strategy). It uses smooth box
+mapping and raw-coordinate positive covariance updates. The default
+initialization horizon determines damping, and an explicit budget caps calls
+at the next generation boundary. Seeded reference runs repeat exactly and
+equal fast-cma-es `hansen_reference=True` for the same 32-bit seed.
 
 For a hard cap on physical evaluations, call the Rust
 `Crfmnes::optimize_batch_capped_until`, `Pgpe::optimize_batch_capped_until`, or

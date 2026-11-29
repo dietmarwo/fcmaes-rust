@@ -1,0 +1,104 @@
+[
+  {
+    "name": "cpp False",
+    "python_mwh": 2884203.8257970233,
+    "min_spacing_m": 396.10101071249346,
+    "outside_m": 8.198074455012805e-13,
+    "parcels": {
+      "IIIa": 30,
+      "IIIb": 11,
+      "IVa": 16,
+      "IVb": 13,
+      "IVc": 11
+    },
+    "backend": "cpp",
+    "hansen_reference": false,
+    "root": 5,
+    "native_aep_gwh": 2884.2038257969793
+  },
+  {
+    "name": "cpp True",
+    "python_mwh": 2896581.099697139,
+    "min_spacing_m": 482.6359681046551,
+    "outside_m": 1.2085076619694803e-12,
+    "parcels": {
+      "IIIa": 31,
+      "IIIb": 10,
+      "IVa": 15,
+      "IVb": 13,
+      "IVc": 12
+    },
+    "backend": "cpp",
+    "hansen_reference": true,
+    "root": 3,
+    "native_aep_gwh": 2896.5810996971068
+  },
+  {
+    "name": "python False",
+    "python_mwh": 2884383.4243364753,
+    "min_spacing_m": 412.45292568177274,
+    "outside_m": 8.829047469026288e-13,
+    "parcels": {
+      "IIIa": 31,
+      "IIIb": 11,
+      "IVa": 16,
+      "IVb": 13,
+      "IVc": 10
+    },
+    "backend": "python",
+    "hansen_reference": false,
+    "root": 4,
+    "native_aep_gwh": 2884.383424336462
+  },
+  {
+    "name": "python True",
+    "python_mwh": 2896581.099697139,
+    "min_spacing_m": 482.6359681046551,
+    "outside_m": 1.2085076619694803e-12,
+    "parcels": {
+      "IIIa": 31,
+      "IIIb": 10,
+      "IVa": 15,
+      "IVb": 13,
+      "IVc": 12
+    },
+    "backend": "python",
+    "hansen_reference": true,
+    "root": 3,
+    "native_aep_gwh": 2896.5810996971068
+  },
+  {
+    "name": "rust False",
+    "python_mwh": 2885881.5689015756,
+    "min_spacing_m": 396.04465254715205,
+    "outside_m": 9.374856803373542e-13,
+    "parcels": {
+      "IIIa": 30,
+      "IIIb": 12,
+      "IVa": 16,
+      "IVb": 12,
+      "IVc": 11
+    },
+    "backend": "rust",
+    "hansen_reference": false,
+    "root": 6,
+    "native_aep_gwh": 2885.881568901573
+  },
+  {
+    "name": "rust True",
+    "python_mwh": 2896581.099697139,
+    "min_spacing_m": 482.6359681046551,
+    "outside_m": 1.2085076619694803e-12,
+    "parcels": {
+      "IIIa": 31,
+      "IIIb": 10,
+      "IVa": 15,
+      "IVb": 13,
+      "IVc": 12
+    },
+    "backend": "rust",
+    "hansen_reference": true,
+    "root": 3,
+    "native_aep_gwh": 2896.5810996971068
+  }
+]
