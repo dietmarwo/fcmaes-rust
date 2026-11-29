@@ -30,6 +30,8 @@ phase, with breaking changes called out explicitly.
 
 ### Changed
 
+- Direct BiteOpt reuses SpherOpt trial storage and rank weights across sampling cycles.
+
 - `CmaesParams::default()` sets `popsize` to `CmaesParams::DEFAULT_POPULATION`
   and `max_evaluations` to `CmaesParams::DEFAULT_EVALUATIONS`. These sentinels
   select the default of the chosen strategy; active CMA-ES still resolves them

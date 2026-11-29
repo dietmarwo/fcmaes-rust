@@ -800,10 +800,39 @@ struct ParStep {
     values: Vec<f64>,
 }
 
+struct SpherWeights {
+    cycle: i32,
+    values: Vec<f64>,
+    inverse_sum: f64,
+}
+
+impl SpherWeights {
+    // Each exponent sees at most four cycle lengths (initial and adaptive).
+    fn for_cycle(entries: &mut Vec<Self>, cycle: i32, size: usize, exponent: f64) -> &Self {
+        if let Some(index) = entries.iter().position(|weights| weights.cycle == cycle) {
+            return &entries[index];
+        }
+        let scale = 1.0 / cycle as f64;
+        let values: Vec<_> = (0..size)
+            .map(|i| (1.0 - i as f64 * scale).powf(exponent))
+            .collect();
+        let inverse_sum = 1.0 / values.iter().sum::<f64>();
+        entries.push(Self {
+            cycle,
+            values,
+            inverse_sum,
+        });
+        entries.last().unwrap()
+    }
+}
+
 /// CSpherOpt — converging hyper-spheroid optimizer (normalized `[0,1]` space).
 struct SpherOpt {
     dim: usize,
     pop_size: usize,
+    center_weights: [Vec<SpherWeights>; 4],
+    radius_weights: [Vec<SpherWeights>; 4],
+    trial: Vec<f64>,
     params: Vec<Vec<f64>>, // sorted ascending by cost
     costs: Vec<f64>,
     cur_pop_pos: usize,
@@ -832,6 +861,9 @@ impl SpherOpt {
         SpherOpt {
             dim,
             pop_size,
+            center_weights: Default::default(),
+            radius_weights: Default::default(),
+            trial: vec![0.0; dim],
             params: vec![vec![0.0; dim]; pop_size],
             costs: vec![1e300; pop_size],
             cur_pop_pos: 0,
@@ -853,10 +885,6 @@ impl SpherOpt {
             best_cost: 1e300,
             best_values: vec![0.0; dim],
         }
-    }
-
-    fn real_value(&self, norm: &[f64], i: usize) -> f64 {
-        self.min_values[i] + self.diff_values[i] * norm[i]
     }
 
     fn init(&mut self, rnd: &mut BiteRnd, init_params: Option<&[f64]>, radius: f64) {
@@ -886,7 +914,7 @@ impl SpherOpt {
         }
     }
 
-    fn update_pop(&mut self, cost: f64, params: &[f64]) {
+    fn update_pop(&mut self, cost: f64) {
         let ri;
         if self.cur_pop_pos < self.pop_size {
             ri = self.cur_pop_pos;
@@ -909,23 +937,25 @@ impl SpherOpt {
         if self.cur_pop_pos < self.pop_size {
             self.cur_pop_pos += 1;
         }
-        for k in (p + 1..=ri).rev() {
-            self.params.swap(k, k - 1);
-            self.costs[k] = self.costs[k - 1];
+        if p < ri {
+            self.params[p..=ri].rotate_right(1);
+            self.costs.copy_within(p..ri, p + 1);
         }
-        self.params[p].copy_from_slice(params);
+        self.params[p].copy_from_slice(&self.trial);
         self.costs[p] = cost;
     }
 
-    fn optimize(&mut self, rnd: &mut BiteRnd, obj: &dyn Objective) -> ParStep {
-        let mut params = vec![0.0; self.dim];
-        let mut new_values = vec![0.0; self.dim];
+    fn optimize(
+        &mut self,
+        rnd: &mut BiteRnd,
+        obj: &dyn Objective,
+        mut new_values: Vec<f64>,
+    ) -> ParStep {
+        let params = &mut self.trial;
+        new_values.resize(self.dim, 0.0);
         if self.do_cent_eval {
             self.do_cent_eval = false;
-            for i in 0..self.dim {
-                params[i] = self.cent[i];
-                new_values[i] = self.real_value(&self.cent, i);
-            }
+            params.copy_from_slice(&self.cent);
         } else {
             let mut s2 = 1e-300;
             for pi in params.iter_mut() {
@@ -936,18 +966,19 @@ impl SpherOpt {
             if self.dim > 4 {
                 for i in 0..self.dim {
                     params[i] = wrap01(rnd, self.cent[i] + params[i] * d);
-                    new_values[i] = self.real_value(&params, i);
                 }
             } else {
                 for i in 0..self.dim {
                     let m = self.jit_offs + rnd.get() * self.jit_mult;
                     params[i] = wrap01(rnd, self.cent[i] + params[i] * d * m);
-                    new_values[i] = self.real_value(&params, i);
                 }
             }
         }
+        for i in 0..self.dim {
+            new_values[i] = self.min_values[i] + self.diff_values[i] * params[i];
+        }
         let cost = objective_cost(obj, &new_values);
-        self.update_pop(cost, &params);
+        self.update_pop(cost);
         if cost <= self.best_cost {
             self.best_cost = cost;
             self.best_values.copy_from_slice(&new_values);
@@ -991,32 +1022,30 @@ impl SpherOpt {
         const WCENT: [f64; 4] = [4.5, 6.0, 7.5, 10.0];
         const WRAD: [f64; 4] = [14.0, 16.0, 18.0, 20.0];
         const EVAL_FACS: [f64; 3] = [2.1, 2.0, 1.9];
-        let cent_fac = WCENT[self.sel(0, rnd) as usize];
-        let rad_fac = WRAD[self.sel(1, rnd) as usize];
+        let center_index = self.sel(0, rnd) as usize;
+        let radius_index = self.sel(1, rnd) as usize;
         self.eval_fac = EVAL_FACS[self.sel(2, rnd) as usize];
-
-        let lm = 1.0 / self.curem as f64;
-        let mut wc = vec![0.0; self.pop_size];
-        let mut wr = vec![0.0; self.pop_size];
-        let mut s1 = 0.0;
-        let mut s2 = 0.0;
-        for i in 0..self.pop_size {
-            let l = 1.0 - i as f64 * lm;
-            let v1 = l.powf(cent_fac);
-            wc[i] = v1;
-            s1 += v1;
-            let v2 = l.powf(rad_fac);
-            wr[i] = v2;
-            s2 += v2;
-        }
-        s1 = 1.0 / s1;
-        s2 = 1.0 / s2;
-        for j in 0..self.dim {
-            let mut acc = 0.0;
-            for i in 0..self.pop_size {
-                acc += self.params[i][j] * wc[i] * s1;
+        let center_weights = SpherWeights::for_cycle(
+            &mut self.center_weights[center_index],
+            self.curem,
+            self.pop_size,
+            WCENT[center_index],
+        );
+        let radius_weights = SpherWeights::for_cycle(
+            &mut self.radius_weights[radius_index],
+            self.curem,
+            self.pop_size,
+            WRAD[radius_index],
+        );
+        let wc = &center_weights.values;
+        let s1 = center_weights.inverse_sum;
+        let wr = &radius_weights.values;
+        let s2 = radius_weights.inverse_sum;
+        self.cent.fill(0.0);
+        for (row, weight) in self.params.iter().zip(wc) {
+            for (center, value) in self.cent.iter_mut().zip(row) {
+                *center += value * weight * s1;
             }
-            self.cent[j] = acc;
         }
         let mut radius = 0.0;
         for i in 0..self.pop_size {
@@ -2066,7 +2095,8 @@ impl BiteOpt {
             self.use_par_opt = self.select(sel::PAR_OPT2);
         }
         let (step, which_pop) = if self.use_par_opt == 0 {
-            let step = self.spher.optimize(&mut self.rnd, obj);
+            let values = std::mem::take(&mut self.real_tmp);
+            let step = self.spher.optimize(&mut self.rnd, obj, values);
             if step.stall > 0 {
                 self.use_par_opt = 1;
             }
@@ -3254,13 +3284,30 @@ mod tests {
     }
 
     #[test]
+    fn spherical_weights_reuse_each_cycle_length() {
+        let size = 23;
+        let mut entries = Vec::new();
+        for cycle in [46, 49, 44, 49, 46] {
+            let scale = 1.0 / f64::from(cycle);
+            let expected: Vec<_> = (0..size)
+                .map(|i| (1.0 - i as f64 * scale).powf(7.5))
+                .collect();
+            let weights = SpherWeights::for_cycle(&mut entries, cycle, size, 7.5);
+            assert_eq!(weights.values, expected);
+            assert_eq!(weights.inverse_sum, 1.0 / expected.iter().sum::<f64>());
+        }
+        assert_eq!(entries.len(), 3);
+    }
+
+    #[test]
     fn secondary_optimizers_make_progress() {
         let objective = sphere as fn(&[f64]) -> f64;
         let mut rnd = BiteRnd::new(17);
         let mut spher = SpherOpt::new(3, vec![-5.0; 3], vec![10.0; 3], 17);
         spher.init(&mut rnd, None, 1.0);
+        let mut values = Vec::new();
         for _ in 0..2_000 {
-            spher.optimize(&mut rnd, &objective);
+            values = spher.optimize(&mut rnd, &objective, values).values;
         }
         assert!(spher.best_cost < 1e-5, "spher: {}", spher.best_cost);
 
