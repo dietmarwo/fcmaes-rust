@@ -1,5 +1,9 @@
 //! Seeded runs of every optimizer the two patches touch; one digest line per run.
 //! Built unchanged against the pinned and the patched tree, the lines are diffed.
+//! `bite-long` runs direct and deep BiteOpt long enough for both secondary
+//! optimizers (SpherOpt, Nelder-Mead) to stall and restart, and in dimensions
+//! 1 to 4, where SpherOpt jitters its radius. It uses only the public API, so
+//! the file can be copied into an older checkout.
 use fcmaes_core::{
     Archive, BiteOpt, BiteParams, Cmaes, CmaesParams, De, DeParams, DeepBiteOpt, Fitness,
     MapElitesParams, Mode, ModeParams, Rng, map_elites,
@@ -109,6 +113,124 @@ fn line(kind: &str, case: String, result: u64, trace: &Mutex<(Hash, u64, f64)>, 
 }
 fn fresh() -> Mutex<(Hash, u64, f64)> {
     Mutex::new((Hash::new(), 0, f64::INFINITY))
+}
+
+fn rotated(x: &[f64]) -> Vec<f64> {
+    // Householder reflection with v = (1, ..., n) of the shifted point.
+    let n = x.len();
+    let z: Vec<f64> = (0..n).map(|i| x[i] - 0.4 * OFF[i % 8]).collect();
+    let s: f64 = z
+        .iter()
+        .enumerate()
+        .map(|(i, v)| v * (1.0 + i as f64))
+        .sum();
+    let norm: f64 = (1..=n).map(|i| (i * i) as f64).sum();
+    z.iter()
+        .enumerate()
+        .map(|(i, v)| v - 2.0 * s * (1.0 + i as f64) / norm)
+        .collect()
+}
+fn rastrigin_rot(x: &[f64]) -> f64 {
+    rotated(x)
+        .iter()
+        .map(|z| z * z - 10.0 * (2.0 * std::f64::consts::PI * z).cos() + 10.0)
+        .sum()
+}
+fn ackley_rot(x: &[f64]) -> f64 {
+    let z = rotated(x);
+    let n = z.len() as f64;
+    let a = z.iter().map(|v| v * v).sum::<f64>() / n;
+    let b = z
+        .iter()
+        .map(|v| (2.0 * std::f64::consts::PI * v).cos())
+        .sum::<f64>()
+        / n;
+    -20.0 * (-0.2 * a.sqrt()).exp() - b.exp() + 20.0 + std::f64::consts::E
+}
+fn rosen_rot(x: &[f64]) -> f64 {
+    let z = rotated(x);
+    if z.len() == 1 {
+        return (1.0 - z[0]).powi(2);
+    }
+    rosen(&z)
+}
+fn ellipsoid_rot(x: &[f64]) -> f64 {
+    let z = rotated(x);
+    let n = z.len() as f64;
+    z.iter()
+        .enumerate()
+        .map(|(i, v)| 10f64.powf(6.0 * i as f64 / (n - 1.0).max(1.0)) * v * v)
+        .sum()
+}
+fn steps(x: &[f64]) -> f64 {
+    x.iter()
+        .enumerate()
+        .map(|(i, v)| ((v - OFF[i % 8]) * 2.0).round().abs())
+        .sum()
+}
+fn constant(_x: &[f64]) -> f64 {
+    1.0
+}
+fn holes_rot(x: &[f64]) -> f64 {
+    if x[0] > 1.0 && x[0] < 2.0 {
+        f64::NAN
+    } else if x.len() > 1 && x[1] < -4.0 {
+        f64::INFINITY
+    } else {
+        ellipsoid_rot(x)
+    }
+}
+const LONG_OBJ: [(&str, F); 7] = [
+    ("rastrigin_rot", rastrigin_rot),
+    ("ackley_rot", ackley_rot),
+    ("rosen_rot", rosen_rot),
+    ("ellipsoid_rot", ellipsoid_rot),
+    ("steps", steps),
+    ("constant", constant),
+    ("holes_rot", holes_rot),
+];
+
+/// 672 runs: 7 objectives, dimensions 1 to 6, 14 and 33, 6 seeds, direct and
+/// deep (4 populations), 20,000 to 40,000 evaluations each.
+fn bite_long() {
+    for (name, f) in LONG_OBJ {
+        for d in [1usize, 2, 3, 4, 5, 6, 14, 33] {
+            let budget = match d {
+                0..=6 => 20_000,
+                14 => 40_000,
+                _ => 30_000,
+            };
+            for seed in 1..=6u64 {
+                let (lo, hi) = (vec![-5.0; d], vec![5.0; d]);
+                let bp = BiteParams {
+                    seed,
+                    max_evaluations: budget + 11 * seed,
+                    ..Default::default()
+                };
+                for arm in ["direct", "deep4"] {
+                    let t = fresh();
+                    let obj = traced(f, &t);
+                    let r = match arm {
+                        "direct" => BiteOpt::new(&lo, &hi, None, &bp).optimize(&obj),
+                        _ => DeepBiteOpt::new(&lo, &hi, None, &bp, 4).optimize(&obj),
+                    };
+                    let mut h = Hash::new();
+                    h.s(&r.x);
+                    h.f(r.y);
+                    h.u(r.evaluations);
+                    drop(obj);
+                    line(
+                        "bite-long",
+                        format!("{name},d={d},seed={seed},{arm}"),
+                        h.0,
+                        &t,
+                        r.y,
+                        r.evaluations,
+                    );
+                }
+            }
+        }
+    }
 }
 
 fn bite() {
@@ -490,10 +612,11 @@ fn main() {
     let which = std::env::args().nth(1).unwrap_or_default();
     match which.as_str() {
         "bite" => bite(),
+        "bite-long" => bite_long(),
         "de" => de(),
         "mode" => mode(),
         "map" => map(),
         "cma" => cma(),
-        _ => panic!("bite|de|mode|map|cma"),
+        _ => panic!("bite|bite-long|de|mode|map|cma"),
     }
 }

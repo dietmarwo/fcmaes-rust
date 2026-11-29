@@ -427,6 +427,16 @@ generators, diverging populations, spherical and sequential Nelder-Mead
 secondary optimizers, dynamic population sizing, deep multi-population mode,
 and delayed-feedback ask/tell.
 
+Only runs that call the objective themselves (`optimize`, `optimize_until`,
+`optimize_bite`, deep mode and the Python one-shot binding) use the two
+secondary optimizers; `ask`/`tell` and `optimize_batch` draw another
+generator in their place. Upstream BiteOpt uses MiniBiteOpt as the second
+one. In a comparison on Aleksey Vaneev's test suites it changed the hit rate
+on rotated functions by -0.4 percentage points (95% interval -2.2 to +1.1)
+and raised the median result of single-population Cassini1 and Cassini2 runs,
+so the Rust port keeps Nelder–Mead; see
+[benchmarks/biteopt-companions](../benchmarks/biteopt-companions/README.md).
+
 Key `BiteParams` defaults:
 
 | Field | Default |
