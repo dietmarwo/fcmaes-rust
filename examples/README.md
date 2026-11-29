@@ -10,3 +10,8 @@ Mazda, trading, jobshop, multi-UAV assignment, and Buckingham–Pi analysis.
 | [`../tutorials/`](../tutorials/) | 22 complete simulator-in-the-loop experiment protocols |
 
 See the [example guide](../docs/examples.md) for binaries, data, and commands.
+
+
+The [IEA Wind Task 37 Case 4 example](wind_farm/) uses the Python ask/tell
+API with the public 81-turbine wake model. Both CMA-ES modes
+start from the same feasible layout and use the same retry protocol.

@@ -443,3 +443,31 @@ def test_acma_repair_z_selects_the_update_of_bounded_samples():
         return list(x), y, evaluations, iterations, stop
 
     assert ask_tell(True) == ask_tell(False)
+
+
+def test_origin_cma_defaults_and_public_paths():
+    dim = 162
+    guess = np.full(dim, 0.9)
+    lower = np.full(dim, -1.0)
+    upper = np.full(dim, 1.0)
+
+    def objective(x):
+        return float(np.dot(x, x))
+
+    kwargs = dict(seed=37, hansen_reference=True, max_evaluations=38)
+    state = fcmaes_rust.ACMA(guess, lower, upper, [0.025], **kwargs)
+    assert state.popsize == 19
+    for _ in range(2):
+        population = state.ask()
+        assert population.shape == (19, dim)
+        assert np.all(population >= lower) and np.all(population <= upper)
+        state.tell([objective(row) for row in population])
+
+    x, value, evaluations, iterations, _ = fcmaes_rust.optimize_acma(
+        objective, None, guess, lower, upper, [0.025], **kwargs
+    )
+    other_x, other_value, other_evaluations, other_iterations, _ = state.result()
+    np.testing.assert_array_equal(x, other_x)
+    assert value == other_value
+    assert evaluations == other_evaluations == 38
+    assert iterations == other_iterations == 2

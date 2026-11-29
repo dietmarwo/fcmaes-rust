@@ -6,6 +6,16 @@ phase, with breaking changes called out explicitly.
 
 ## [Unreleased]
 
+### Added
+
+- CMA-ES accepts `hansen_reference: true` in Rust and
+  `hansen_reference=True` in Python. The default is `false`. The reference
+  strategy follows Hansen's ANSI C defaults, smooth box transform, positive
+  covariance update, random stream, and basis refresh rule. The omitted
+  population and evaluation limit resolve according to the selected strategy.
+- Add the IEA Wind Task 37 Case 4 example using Python ask/tell and eight
+  independent retries.
+
 ### Changed
 
 - The optimization-jobs pin moves from `2bfa8e4` to `ded566f` (optimization-jobs main after #50) in every manifest and lockfile: the workspace and the four tutorials with a job worker; only the optimization-jobs entries change. Between the two revisions only the guide behind `get_guide` changed: it names fcmaes-core 0.5, lp-ip-craft 0.33 and sqp-craft 0.21. The job crates are still 0.5.0; the worker SDK, the job envelope, the worker protocol and the result contract are unchanged.

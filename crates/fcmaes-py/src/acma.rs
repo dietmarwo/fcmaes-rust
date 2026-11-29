@@ -44,23 +44,51 @@ fn check_acma_inputs(
     check_vector("ACMA", "sigma", sigma, &[1, dim])
 }
 
+fn check_hansen_params(params: &CmaesParams, dim: usize, sigma: &[f64]) -> PyResult<()> {
+    if !params.hansen_reference {
+        return Ok(());
+    }
+    let popsize = if params.popsize == CmaesParams::DEFAULT_POPULATION || params.popsize < 2 {
+        4 + (3.0 * (dim as f64).ln()) as i32
+    } else {
+        params.popsize
+    };
+    if params.mu > popsize {
+        return Err(PyValueError::new_err(
+            "Hansen reference CMA-ES requires mu <= popsize",
+        ));
+    }
+    let trace = sigma
+        .iter()
+        .cycle()
+        .take(dim)
+        .fold(0.0, |sum, &s| sum + s * s);
+    if sigma.iter().any(|&s| s <= 0.0) || !trace.is_finite() || trace <= 0.0 {
+        return Err(PyValueError::new_err(
+            "Hansen reference CMA-ES requires positive sigma with finite variance",
+        ));
+    }
+    Ok(())
+}
+
 #[allow(clippy::too_many_arguments)]
 fn make_params(
     seed: u64,
     runid: i64,
-    max_evaluations: u64,
+    max_evaluations: Option<u64>,
     stop_fitness: f64,
     stop_hist: f64,
     mu: i32,
-    popsize: i32,
+    popsize: Option<i32>,
     accuracy: f64,
     update_gap: i32,
     repair_z: bool,
+    hansen_reference: bool,
 ) -> CmaesParams {
     CmaesParams {
-        popsize,
+        popsize: popsize.unwrap_or(CmaesParams::DEFAULT_POPULATION),
         mu,
-        max_evaluations,
+        max_evaluations: max_evaluations.unwrap_or(CmaesParams::DEFAULT_EVALUATIONS),
         accuracy,
         stop_fitness,
         stop_tol_hist_fun: stop_hist,
@@ -68,6 +96,7 @@ fn make_params(
         seed,
         runid,
         repair_z,
+        hansen_reference,
     }
 }
 
@@ -89,6 +118,10 @@ fn make_params(
 /// changes results only when samples reach the bounds; try ``True`` when runs
 /// stop early with a growing step size or many samples are clipped.
 ///
+/// ``hansen_reference=True`` selects Hansen's original CMA-ES with smooth bounds,
+/// positive-only covariance, and dimension-derived population and budget.
+/// An explicit budget caps the run after deriving the original damping.
+///
 /// Returns ``(x, fun, evaluations, iterations, stop)``.
 ///
 /// ``evaluations`` counts the objective calls actually made.
@@ -108,9 +141,9 @@ fn make_params(
 /// logger; non-finite values are not logged.
 #[pyfunction]
 #[pyo3(signature = (fun, batch_fun, guess, lower, upper, sigma, *, seed, runid=0,
-    max_evaluations=100000, stop_fitness=f64::NEG_INFINITY, stop_hist=-1.0, mu=0,
-    popsize=31, accuracy=1.0, normalize=true, delayed_update=true, update_gap=-1,
-    workers=1, repair_z=false))]
+    max_evaluations=None, stop_fitness=f64::NEG_INFINITY, stop_hist=-1.0, mu=0,
+    popsize=None, accuracy=1.0, normalize=true, delayed_update=true, update_gap=-1,
+    workers=1, repair_z=false, hansen_reference=false))]
 pub fn optimize_acma<'py>(
     py: Python<'py>,
     fun: Py<PyAny>,
@@ -121,17 +154,18 @@ pub fn optimize_acma<'py>(
     sigma: F64Vec<'_>,
     seed: u64,
     runid: i64,
-    max_evaluations: u64,
+    max_evaluations: Option<u64>,
     stop_fitness: f64,
     stop_hist: f64,
     mu: i32,
-    popsize: i32,
+    popsize: Option<i32>,
     accuracy: f64,
     normalize: bool,
     delayed_update: bool,
     update_gap: i32,
     workers: i32,
     repair_z: bool,
+    hansen_reference: bool,
 ) -> PyResult<Bound<'py, PyTuple>> {
     let _ = (batch_fun, delayed_update); // accepted for API compatibility
     let guess = slice_or_vec(&guess);
@@ -153,7 +187,9 @@ pub fn optimize_acma<'py>(
         accuracy,
         update_gap,
         repair_z,
+        hansen_reference,
     );
+    check_hansen_params(&params, dim, &sigma)?;
     let obj = PyObjective::new(fun);
 
     let result = py.allow_threads(move || {
@@ -186,6 +222,7 @@ pub fn optimize_acma<'py>(
 /// :meth:`ask`, or if no :meth:`ask` is pending; :meth:`tell_x` raises it
 /// unless ``ys`` has ``popsize`` values and ``xs`` shape ``(popsize, dim)``.
 /// A second :meth:`ask` before :meth:`tell` replaces the pending batch.
+/// ``hansen_reference=True`` selects the same reference strategy as :func:`optimize_acma`.
 #[allow(clippy::upper_case_acronyms)]
 #[pyclass]
 pub struct ACMA {
@@ -196,20 +233,20 @@ pub struct ACMA {
 #[pymethods]
 impl ACMA {
     #[new]
-    #[pyo3(signature = (guess, lower, upper, sigma, *, max_evaluations=100000,
-        stop_fitness=f64::NEG_INFINITY, stop_hist=-1.0, mu=0, popsize=31,
+    #[pyo3(signature = (guess, lower, upper, sigma, *, max_evaluations=None,
+        stop_fitness=f64::NEG_INFINITY, stop_hist=-1.0, mu=0, popsize=None,
         accuracy=1.0, seed, runid=0, normalize=true, delayed_update=true,
-        update_gap=-1, repair_z=false))]
+        update_gap=-1, repair_z=false, hansen_reference=false))]
     fn new(
         guess: F64Vec<'_>,
         lower: F64Vec<'_>,
         upper: F64Vec<'_>,
         sigma: F64Vec<'_>,
-        max_evaluations: u64,
+        max_evaluations: Option<u64>,
         stop_fitness: f64,
         stop_hist: f64,
         mu: i32,
-        popsize: i32,
+        popsize: Option<i32>,
         accuracy: f64,
         seed: u64,
         runid: i64,
@@ -217,6 +254,7 @@ impl ACMA {
         delayed_update: bool,
         update_gap: i32,
         repair_z: bool,
+        hansen_reference: bool,
     ) -> PyResult<Self> {
         let _ = delayed_update;
         let guess = slice_or_vec(&guess);
@@ -237,7 +275,9 @@ impl ACMA {
             accuracy,
             update_gap,
             repair_z,
+            hansen_reference,
         );
+        check_hansen_params(&params, dim, &sigma)?;
         Ok(ACMA {
             inner: Cmaes::new(fitness, &guess, &sigma, &params),
         })

@@ -183,7 +183,7 @@ has the benchmark evidence.
 `input_sigma` is either one value (broadcast to all dimensions) or one value
 per coordinate.
 
-Key `CmaesParams` defaults:
+Key effective `CmaesParams` defaults for the active strategy:
 
 | Field | Default |
 |---|---:|
@@ -194,6 +194,7 @@ Key `CmaesParams` defaults:
 | `stop_fitness` | negative infinity |
 | `stop_tol_hist_fun` / `update_gap` | -1 / -1, automatic |
 | `repair_z` | `false` |
+| `hansen_reference` | `false` |
 
 With automatic `update_gap` at dimension 64 or higher, a basis computed
 in the previous generation can be reused for one eligible refresh when the
@@ -246,6 +247,39 @@ for example repaired versions of the asked rows; it needs no pending `ask`,
 consumes one that is pending, and rejects `xs` unless it has one `dim`-wide
 point per value. `try_tell` and `try_tell_x` return these errors instead of
 panicking.
+
+### Hansen's reference strategy
+
+Set `CmaesParams { hansen_reference: true, ..Default::default() }`. In Python pass
+`hansen_reference=True` to `optimize_acma` or `ACMA`. With population and budget omitted,
+the reference selects `4 + floor(3 * ln(dim))` offspring, half as many selected
+parents rounded down, and a default horizon of `900 * (dim + 3)^2` evaluations.
+An explicit population changes the derived coefficients. An explicit
+`max_evaluations` caps the run after deriving the damping from the default
+initialization horizon. Complete generations can exceed the cap by up to
+`popsize - 1` evaluations. To cap physical calls strictly, use
+`optimize_until` and stop before a batch that would exceed the cap.
+
+The reference ranks decoded candidates, applies its smooth box transform for
+bounded evaluation, and updates its positive covariance from the raw
+samples. The initial point is inverse-mapped. `ask`, `population`, and the
+best result return decoded coordinates. `tell` uses the sampled coordinates.
+`tell_x` preserves the raw coordinates of unchanged asked points and
+inverse-maps supplied finite points in the box.
+
+The reference uses the reference random generator, covariance and step-size rules,
+basis factorization, and tie ordering. Basis refresh follows the reference
+20% process CPU-time gate on Unix and Windows and uses elapsed time on
+other targets. Timing-sensitive refreshes can vary with execution conditions,
+including concurrently running retries in the same process. The reference uses the
+reference's 32-bit seed, derived from the low bits of `seed + runid`.
+Zero selects an entropy-seeded stream.
+
+Mode defaults use `CmaesParams::DEFAULT_POPULATION` and
+`CmaesParams::DEFAULT_EVALUATIONS` in the parameter struct.
+The [IEA Wind Task 37 example](../examples/wind_farm/) demonstrates the two
+modes with a fixed evaluation cap and eight parallel retries.
+[Reference source and attribution](../crates/fcmaes-core/NOTICE.cmaes)
 
 ## CR-FM-NES
 

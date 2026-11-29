@@ -76,17 +76,18 @@ def optimize_acma(
     *,
     seed: int,
     runid: int = 0,
-    max_evaluations: int = 100_000,
+    max_evaluations: int | None = None,
     stop_fitness: float = -np.inf,
     stop_hist: float = -1.0,
     mu: int = 0,
-    popsize: int = 31,
+    popsize: int | None = None,
     accuracy: float = 1.0,
     normalize: bool = True,
     delayed_update: bool = True,
     update_gap: int = -1,
     workers: int = 1,
     repair_z: bool = False,
+    hansen_reference: bool = False,
 ) -> _Result: ...
 def optimize_bite(
     fun: Callable[[_F64], float],
@@ -257,11 +258,11 @@ class ACMA:
         upper: _ArrayLike,
         sigma: _ArrayLike,
         *,
-        max_evaluations: int = 100_000,
+        max_evaluations: int | None = None,
         stop_fitness: float = -np.inf,
         stop_hist: float = -1.0,
         mu: int = 0,
-        popsize: int = 31,
+        popsize: int | None = None,
         accuracy: float = 1.0,
         seed: int,
         runid: int = 0,
@@ -269,6 +270,7 @@ class ACMA:
         delayed_update: bool = True,
         update_gap: int = -1,
         repair_z: bool = False,
+        hansen_reference: bool = False,
     ) -> None: ...
     @property
     def dim(self) -> int: ...

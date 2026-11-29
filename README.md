@@ -4,6 +4,9 @@
 
 # fcmaes-rust
 
+The [IEA Wind Task 37 example](examples/wind_farm/) runs both CMA-ES modes
+on a public 81-turbine layout.
+
 > **One of 20 related repositories.** The [repository overview](docs/repositories.md) shows what each one does and how they connect.
 
 **Choosing an optimization tool?** Start with the
@@ -552,6 +555,8 @@ not part of this repository.
 
 ## License
 
-The Rust source and documentation are MIT licensed; see [LICENSE](LICENSE).
+See the [MIT license](LICENSE) for the project. The reference-derived CMA-ES
+Hansen reference strategy uses Apache License 2.0.
+[Origin attribution and license](crates/fcmaes-core/NOTICE.cmaes)
 The embedded Mazda benchmark data retains its recorded provenance and
 acknowledgement request; see [the Mazda data notice](examples/data/MAZDA_NOTICE.md).
