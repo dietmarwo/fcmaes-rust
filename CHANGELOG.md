@@ -23,6 +23,9 @@ phase, with breaking changes called out explicitly.
   match unmodified c-cmaes generation for generation (249 configurations,
   [benchmarks/hansen-reference](benchmarks/hansen-reference/README.md)).
   `stop` uses the active codes (2 for NoEffect, 6 for the condition limit).
+- `replay_digest bite-long` (example of `fcmaes-core`): 672 seeded direct
+  and deep BiteOpt runs, long enough for SpherOpt and Nelder–Mead to stall
+  and restart, with one digest line per run for comparing two checkouts.
 - The IEA Wind Task 37 Case 4 example (`examples/wind_farm`): 81 turbines
   on the public Borssele lease, Python ask/tell, eight independent retries.
   Paired results of both modes and the raw retries are in
@@ -30,8 +33,18 @@ phase, with breaking changes called out explicitly.
 
 ### Changed
 
-- Direct BiteOpt reuses SpherOpt trial storage and rank weights across sampling cycles.
-
+- BiteOpt with an objective (`optimize`, `optimize_until`, `optimize_bite`,
+  deep mode, the Python one-shot binding): the two secondary optimizers,
+  SpherOpt and sequential Nelder–Mead, write into reused buffers instead of
+  allocating per step, and SpherOpt keeps its rank weights per exponent and
+  cycle length (at most 24 vectors). Seeded runs make the same calls and
+  return the same results (1,152 runs replayed against `00110a32`). At
+  dimension 6 a run allocates a fifth as often; SpherOpt alone is 1.26–1.59×
+  and Nelder–Mead alone 1.07–1.83× faster, the whole optimizer 1.04–1.07× on
+  a cheap objective. `ask`/`tell` does not use these optimizers. Delivered
+  patch, an investigation of the upstream MiniBiteOpt companion on Aleksey
+  Vaneev's test suites (not adopted) and the review:
+  [benchmarks/biteopt-companions](benchmarks/biteopt-companions/README.md).
 - `CmaesParams::default()` sets `popsize` to `CmaesParams::DEFAULT_POPULATION`
   and `max_evaluations` to `CmaesParams::DEFAULT_EVALUATIONS`. These sentinels
   select the default of the chosen strategy; active CMA-ES still resolves them
