@@ -4,9 +4,6 @@
 
 # fcmaes-rust
 
-The [IEA Wind Task 37 example](examples/wind_farm/) runs both CMA-ES modes
-on a public 81-turbine layout.
-
 > **One of 20 related repositories.** The [repository overview](docs/repositories.md) shows what each one does and how they connect.
 
 **Choosing an optimization tool?** Start with the
@@ -528,6 +525,17 @@ distributional benefit relevant to the user.
 A separate five-pair pilot retains equal-work scheduler-scaling evidence but
 is not part of the practical quality claim.
 
+### Hansen reference CMA-ES on a wind farm layout
+
+`CmaesParams::hansen_reference` (Python `hansen_reference=True`) selects a
+port of Hansen's c-cmaes beside the default active CMA-ES. On the
+[IEA Wind Task 37 Case 4 example](examples/wind_farm/README.md), 81 turbines
+and 4,960 calls per retry, the reference won all six paired eight-retry
+groups, by a median of 12.6 GWh/year, at about 30% more wall time. That is
+one problem; which strategy wins stays problem-specific. The
+[Hansen reference benchmark](benchmarks/hansen-reference/README.md) has the
+protocol, the raw retries and the check against unmodified c-cmaes.
+
 ## Data-backed examples
 
 The examples are self-contained by default:
@@ -540,6 +548,8 @@ The examples are self-contained by default:
   benchmark's acknowledgement request.
 - The [Multi-UAV data and compatibility notice](examples/data/UAV_NOTICE.md)
   documents the native task-assignment port and source benchmark.
+- The [wind farm example](examples/wind_farm/README.md) embeds the public IEA
+  Wind Task 37 Case 4 inputs and records their source and SHA-256 values.
 - The [Buckingham notice](examples/data/BUCKINGHAM_NOTICE.md) records the
   dimension-matrix catalog's provenance and the numerical port's deliberately
   narrower scope than BuckinghamPy.
@@ -555,8 +565,9 @@ not part of this repository.
 
 ## License
 
-See the [MIT license](LICENSE) for the project. The reference-derived CMA-ES
-Hansen reference strategy uses Apache License 2.0.
-[Origin attribution and license](crates/fcmaes-core/NOTICE.cmaes)
+The Rust source and documentation are MIT licensed; see [LICENSE](LICENSE).
+The optional Hansen reference CMA-ES in `fcmaes-core` is adapted from Nikolaus
+Hansen's c-cmaes and is distributed under Apache License 2.0; see
+[its notice](crates/fcmaes-core/NOTICE.cmaes).
 The embedded Mazda benchmark data retains its recorded provenance and
 acknowledgement request; see [the Mazda data notice](examples/data/MAZDA_NOTICE.md).

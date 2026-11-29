@@ -8,16 +8,37 @@ phase, with breaking changes called out explicitly.
 
 ### Added
 
-- CMA-ES accepts `hansen_reference: true` in Rust and
-  `hansen_reference=True` in Python. The default is `false`. The reference
-  strategy follows Hansen's ANSI C defaults, smooth box transform, positive
-  covariance update, random stream, and basis refresh rule. The omitted
-  population and evaluation limit resolve according to the selected strategy.
-- Add the IEA Wind Task 37 Case 4 example using Python ask/tell and eight
-  independent retries.
+- CMA-ES accepts `hansen_reference: true` in Rust (`CmaesParams`) and
+  `hansen_reference=True` in Python (`optimize_acma`, `ACMA`); the default
+  `false` keeps active CMA-ES. The reference is a Rust port of Nikolaus
+  Hansen's c-cmaes (revision `4450d3d`, Apache License 2.0, see
+  `crates/fcmaes-core/NOTICE.cmaes`): positive covariance update, smooth box
+  transform, its random stream, eigensolver, tie order and termination tests.
+  Omitted, the population is `4 + floor(3 ln dim)` and the damping horizon
+  `900 (dim + 3)^2` evaluations; an explicit `max_evaluations` caps the run
+  without changing the damping. The basis is refreshed on the reference's
+  generation rule only: c-cmaes also skips a due refresh while its
+  eigendecompositions exceed 20% of the CPU time, which made equal seeds
+  diverge on cheap objectives. With that gate off, seeded runs repeat and
+  match unmodified c-cmaes generation for generation (249 configurations,
+  [benchmarks/hansen-reference](benchmarks/hansen-reference/README.md)).
+  `stop` uses the active codes (2 for NoEffect, 6 for the condition limit).
+- The IEA Wind Task 37 Case 4 example (`examples/wind_farm`): 81 turbines
+  on the public Borssele lease, Python ask/tell, eight independent retries.
+  Paired results of both modes and the raw retries are in
+  `benchmarks/hansen-reference`.
 
 ### Changed
 
+- `CmaesParams::default()` sets `popsize` to `CmaesParams::DEFAULT_POPULATION`
+  and `max_evaluations` to `CmaesParams::DEFAULT_EVALUATIONS`. These sentinels
+  select the default of the chosen strategy; active CMA-ES still resolves them
+  to 31 and 100,000, so its runs are unchanged. Code that reads these two
+  fields from `Default` now sees the sentinels. In Python, `optimize_acma` and
+  `ACMA` default `popsize` and `max_evaluations` to `None` with the same
+  meaning.
+- `fcmaes-core` and the `fcmaes-rust` wheel declare `MIT AND Apache-2.0`
+  because of the reference port.
 - The optimization-jobs pin moves from `2bfa8e4` to `ded566f` (optimization-jobs main after #50) in every manifest and lockfile: the workspace and the four tutorials with a job worker; only the optimization-jobs entries change. Between the two revisions only the guide behind `get_guide` changed: it names fcmaes-core 0.5, lp-ip-craft 0.33 and sqp-craft 0.21. The job crates are still 0.5.0; the worker SDK, the job envelope, the worker protocol and the result contract are unchanged.
 - `docs/repositories.md` names the releases of 27 November 2026 (fast-cma-es 2.3.0, fcmaes-rust 0.5.0, LP-IP-craft 0.33.0, SQP-craft 0.21.0) and the new pin; `ai-context.md` says 0.5.0 is published.
 

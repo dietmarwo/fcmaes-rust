@@ -445,7 +445,7 @@ def test_acma_repair_z_selects_the_update_of_bounded_samples():
     assert ask_tell(True) == ask_tell(False)
 
 
-def test_origin_cma_defaults_and_public_paths():
+def test_hansen_reference_defaults_and_public_paths():
     dim = 162
     guess = np.full(dim, 0.9)
     lower = np.full(dim, -1.0)

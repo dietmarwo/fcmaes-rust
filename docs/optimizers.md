@@ -257,28 +257,45 @@ parents rounded down, and a default horizon of `900 * (dim + 3)^2` evaluations.
 An explicit population changes the derived coefficients. An explicit
 `max_evaluations` caps the run after deriving the damping from the default
 initialization horizon. Complete generations can exceed the cap by up to
-`popsize - 1` evaluations. To cap physical calls strictly, use
-`optimize_until` and stop before a batch that would exceed the cap.
+`popsize - 1` evaluations. For a strict cap on physical calls, use
+`ask`/`tell` and stop before a batch that would exceed it, as the wind farm
+example does.
 
 The reference ranks decoded candidates, applies its smooth box transform for
 bounded evaluation, and updates its positive covariance from the raw
-samples. The initial point is inverse-mapped. `ask`, `population`, and the
-best result return decoded coordinates. `tell` uses the sampled coordinates.
-`tell_x` preserves the raw coordinates of unchanged asked points and
-inverse-maps supplied finite points in the box.
+samples. The initial point is clamped to the box and inverse-mapped. `ask`,
+`population`, and the best result return decoded coordinates. `tell` uses the
+sampled coordinates. `tell_x` preserves the raw coordinates of unchanged
+asked points and inverse-maps supplied finite points in the box.
 
-The reference uses the reference random generator, covariance and step-size rules,
-basis factorization, and tie ordering. Basis refresh follows the reference
-20% process CPU-time gate on Unix and Windows and uses elapsed time on
-other targets. Timing-sensitive refreshes can vary with execution conditions,
-including concurrently running retries in the same process. The reference uses the
-reference's 32-bit seed, derived from the low bits of `seed + runid`.
-Zero selects an entropy-seeded stream.
+The port keeps the reference random generator, covariance and step-size
+rules, basis factorization, tie ordering and termination tests. It refreshes
+the basis on the reference's generation rule (`update_gap`; automatic is
+`1 / (c_cov * dim * 10)` generations). c-cmaes also skips a due refresh while
+its eigendecompositions take more than 20% of the process CPU time. The port
+leaves that gate out, so a seeded run repeats exactly; it then matches c-cmaes
+run with `maxTimeFractionForEigendecompostion 1`, generation for generation.
+The price is paid on cheap objectives in high dimension, where the
+eigendecompositions then dominate: 60,000 calls of a 200-dimensional sphere
+take 8.5 s, against 1.4 s with the gate. A larger `update_gap` is the
+deterministic remedy; `update_gap: 20` takes 2.1 s and reaches the same
+value. The seed is the reference's 32-bit seed, the low bits of
+`seed + runid`; zero selects an entropy-seeded stream.
+
+`stop` uses the active CMA-ES codes: 1 `stop_fitness` reached, 2 a step no
+longer changes the mean (NoEffectAxis, NoEffectCoordinate), 3 the step size
+grew a thousandfold (TolUpX), 4 and 5 flat function values (TolFun,
+TolFunHist), 6 the covariance reached the reference condition limit of about
+9e12. The reference's TolX test is off in its defaults and stays off. If
+several tests fire in one generation, the first in the reference's order is
+reported: 1, 4, 5, 3, 6, 2.
 
 Mode defaults use `CmaesParams::DEFAULT_POPULATION` and
 `CmaesParams::DEFAULT_EVALUATIONS` in the parameter struct.
-The [IEA Wind Task 37 example](../examples/wind_farm/) demonstrates the two
-modes with a fixed evaluation cap and eight parallel retries.
+The [IEA Wind Task 37 example](../examples/wind_farm/README.md) demonstrates the two
+modes with a fixed evaluation cap and eight parallel retries; the
+[Hansen reference benchmark](../benchmarks/hansen-reference/README.md) has its
+results and the comparison with unmodified c-cmaes.
 [Reference source and attribution](../crates/fcmaes-core/NOTICE.cmaes)
 
 ## CR-FM-NES

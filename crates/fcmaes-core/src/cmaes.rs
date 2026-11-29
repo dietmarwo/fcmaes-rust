@@ -281,7 +281,7 @@ impl Cmaes {
     ///
     /// # Panics
     ///
-    /// Panics for a malformed batch. Origin also requires finite points
+    /// Panics for a malformed batch. The Hansen reference also requires finite points
     /// inside the box when bounds were supplied.
     pub fn tell_x(&mut self, ys: &[f64], xs: &[Vec<f64>]) -> i32 {
         match &mut self.0 {
@@ -296,7 +296,7 @@ impl Cmaes {
     ///
     /// # Errors
     ///
-    /// Returns an error for incorrect shapes. Origin also rejects nonfinite
+    /// Returns an error for incorrect shapes. The Hansen reference also rejects nonfinite
     /// or out-of-bounds supplied points.
     pub fn try_tell_x(&mut self, ys: &[f64], xs: &[Vec<f64>]) -> Result<i32, &'static str> {
         match &mut self.0 {
