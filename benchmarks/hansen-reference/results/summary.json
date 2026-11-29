@@ -1,0 +1,72 @@
+{
+  "exact_reference_lanes": 48,
+  "groups": 36,
+  "retries": 288,
+  "evaluations": 1428336,
+  "rust": {
+    "active": {
+      "median_aep": 2883.200228060825,
+      "best_aep": 2885.881568901573,
+      "median_wall_s": 8.756998284,
+      "median_calls_per_retry": 4960.0,
+      "min_calls_per_retry": 4960,
+      "max_calls_per_retry": 4960,
+      "median_nonobjective_us": 73.6418338959078
+    },
+    "reference": {
+      "median_aep": 2895.7542083581648,
+      "best_aep": 2896.5810996971068,
+      "median_wall_s": 11.3332212315,
+      "median_calls_per_retry": 4959.0,
+      "min_calls_per_retry": 4959,
+      "max_calls_per_retry": 4959,
+      "median_nonobjective_us": 234.82264559372422
+    },
+    "paired_median_gain": 12.553980297340331,
+    "paired_wins": 6
+  },
+  "cpp": {
+    "active": {
+      "median_aep": 2881.3563763091934,
+      "best_aep": 2884.2038257969793,
+      "median_wall_s": 8.780362765,
+      "median_calls_per_retry": 4960.0,
+      "min_calls_per_retry": 4960,
+      "max_calls_per_retry": 4960,
+      "median_nonobjective_us": 68.86960985382522
+    },
+    "reference": {
+      "median_aep": 2895.7542083581648,
+      "best_aep": 2896.5810996971068,
+      "median_wall_s": 11.4685836335,
+      "median_calls_per_retry": 4959.0,
+      "min_calls_per_retry": 4959,
+      "max_calls_per_retry": 4959,
+      "median_nonobjective_us": 252.49328642404694
+    },
+    "paired_median_gain": 14.832394287453326,
+    "paired_wins": 6
+  },
+  "python": {
+    "active": {
+      "median_aep": 2880.7060470889737,
+      "best_aep": 2884.383424336462,
+      "median_wall_s": 9.0047017015,
+      "median_calls_per_retry": 4960.0,
+      "min_calls_per_retry": 4960,
+      "max_calls_per_retry": 4960,
+      "median_nonobjective_us": 65.19229928232465
+    },
+    "reference": {
+      "median_aep": 2895.7542083581648,
+      "best_aep": 2896.5810996971068,
+      "median_wall_s": 10.8543554335,
+      "median_calls_per_retry": 4959.0,
+      "min_calls_per_retry": 4959,
+      "max_calls_per_retry": 4959,
+      "median_nonobjective_us": 236.30119575633216
+    },
+    "paired_median_gain": 14.886586135562084,
+    "paired_wins": 6
+  }
+}

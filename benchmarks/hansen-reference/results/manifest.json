@@ -1,0 +1,21 @@
+{
+  "revisions": {
+    "fcmaes-rust": "2960f434da30b7da80db8cbcea1fd3c2e0e2792e",
+    "fast-cma-es": "c55b3962dd7c208702bee7cbe74ac3c944590ce3",
+    "c-cmaes": "4450d3deccf2aacb6aa955d8216cfc4461699c60",
+    "public_wind_inputs": "41d7290b8cc9bf3d90b25d844312f4790037806d"
+  },
+  "patch_sha256": {
+    "fast-cma-es-hansen-reference.patch": "b596094415b787de0c1e14a08f43142825fc7412c6355e358ba2d14fa57b4e8f",
+    "fcmaes-rust-hansen-reference.patch": "37da4c31efc8c0b1e9600fd5554265f4cb942fa66e8b29578e00faaf9bcec746"
+  },
+  "checks": {
+    "rust_workspace": 453,
+    "rust_python_wheel": 124,
+    "fast_python_wheel": 374,
+    "fast_native_kernels": 6,
+    "wind_groups": 36,
+    "wind_cross_mode_reference_lanes": 48,
+    "published_wind_champions": 6
+  }
+}
