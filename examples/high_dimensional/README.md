@@ -3,7 +3,9 @@
 Compare the Rust implementations of BiteOpt, DE, CR-FM-NES, active CMA-ES
 and Hansen-reference CMA-ES on eight applications. A Python driver calls
 the same Rust ask/tell API on every problem and scores the best feasible
-candidate across independent retries.
+candidate across independent retries. The
+[high-dimensional benchmark](../../benchmarks/high-dimensional/README.md)
+has the results of three teams per setting on all eight cases.
 
 | Case | Application | Free variables | Evaluations per retry | Reported score |
 |---|---|---:|---:|---|
@@ -18,8 +20,8 @@ candidate across independent retries.
 
 ## Quick start
 
-Use Linux, Python 3.12, a C++17 compiler and a Rust toolchain that can build
-this checkout. In an active Python environment, run these commands from the
+Use Linux, Python 3.11 to 3.13, a C++17 compiler and a Rust toolchain that
+can build this checkout. In an active Python environment, run these commands from the
 repository root. The dispatch example uses the included numerical inputs.
 
 ```sh
@@ -40,8 +42,15 @@ python run.py ded10 --algorithms bite bite64 cma cma-matched cma-hansen --groups
 ```
 
 For a numerical check, `python run.py ded5 --algorithms crfmnes` with defaults
-returned a feasible dispatch cost of **44,057.9476107** across eight retries
+returns a feasible dispatch cost of **44,057.9476107** across eight retries
 on Linux x86-64. This is the first team, before taking a median across teams.
+Runs are seeded: with `--groups 3` and all seven algorithms, the dispatch and
+Earth–Mars medians of the benchmark are reproduced exactly (Linux x86-64,
+GCC 13, Python 3.13).
+
+`pytest` in this directory builds the dispatch scorer and checks it against
+the CEC 2011 MATLAB functions, then runs a short seeded retry of every
+algorithm twice. CI runs these tests.
 
 ## Prepare other cases
 
@@ -60,14 +69,14 @@ supply the published file with `python prepare.py mopta --archive /path/to/UNIX.
 or `python prepare.py cort --archive /path/to/TG119.zip`. Set `CXX` to choose
 the compiler for the dispatch, MOPTA and locomotion evaluators.
 
-For the Mars cases, install PyKEP 3.1.0 from conda-forge in a Python 3.12
-environment with this checkout's Rust binding. The two feasible starting
-transfers and their repair matrices are included as text. In an activated
-Conda environment, still in the example directory, run
+For the Mars cases, install PyKEP 3.1.0 in the environment that has this
+checkout's Rust binding. PyPI has Linux x86-64 wheels; conda-forge
+(`conda install -c conda-forge pykep=3.1.0`) works as well. The two feasible
+starting transfers and their repair matrices are included as text. Still in
+the example directory, run
 
 ```sh
-conda install -c conda-forge pykep=3.1.0
-python -m pip install ../..
+python -m pip install pykep==3.1.0
 python run.py mars50 --groups 3
 python run.py mars100 --groups 3
 ```
@@ -88,7 +97,8 @@ The default is one team of eight retries. Each retry uses the same initial
 design, evaluates it once outside the budget, then scores up to the stated
 number of optimizer proposals. A partial final generation counts toward the
 cap. Only complete generations are passed to `tell`. Every algorithm uses
-seed `18181 + 3001 * group + 37 * retry` by default. Use `--seed`, `--groups`,
+seed `18181 + 3001 * group + 37 * retry` by default. DE and CR-FM-NES run
+with their library populations, 31 and 32, at every dimension. Use `--seed`, `--groups`,
 `--retries`, `--workers` and `--budget` to vary these settings independently.
 
 `cma` uses active CMA-ES (`hansen_reference=False`). `cma-hansen` enables
@@ -118,7 +128,14 @@ CEC 2011 MATLAB examples by Krishnanand K.R. and Santanu Kumar Nayak. The
 ten-unit case fixes its tenth generator at 55 MW each hour. The default
 decoder shifts hourly set-points within ramp and box limits to meet demand
 and rounded network losses. The feasibility tolerance is 0.00015 MW. Use
-`--raw` for the original box coordinates and penalty. [CEC 2011 source archive](https://github.com/P-N-Suganthan/CEC-2011--Real_World_Problems/tree/acdf8b42545094c301209cb7341a97c3010be46b)
+`--raw` for the original box coordinates and penalty: the merit then equals
+the total value of the organizers' `fn_DED_5` and `fn_DED_10`. Their
+`MY_FUNCTION` also rounds every generation to four decimals before scoring.
+The example does not. On 3,002 sampled feasible repaired schedules, that
+rounding added at most 2.4 to the penalty, against costs near 44,000 and
+1,040,000. The source repository has no license file; the two JSON
+files hold only the published test-system data credited above.
+[CEC 2011 source archive](https://github.com/P-N-Suganthan/CEC-2011--Real_World_Problems/tree/acdf8b42545094c301209cb7341a97c3010be46b)
 
 **MOPTA08.** The example reads the published Fortran model coefficients and
 the feasible start (mass 251.07059614) from the UNIX archive. Its in-process
@@ -131,8 +148,12 @@ satisfies a maximum violation of at most 1e-8 when marked feasible.
 velocities, 1,500 kg departure mass, 0.6 N thrust and 3,000 s specific impulse.
 Each attempt gets five fixed-Jacobian corrections plus one final trajectory
 evaluation. The maximum scaled constraint residual for a feasible transfer
-is 1e-6. With `--raw`, PyKEP evaluates each proposal directly once. To recreate
-the anchors in a separate directory, run `python mars.py regenerated-anchors`.
+is 1e-6. With `--raw`, PyKEP evaluates each proposal directly once.
+`python mars.py regenerated-anchors` builds anchors of the same construction
+in that directory. Its least-squares system has 22 unknowns and seven
+equations, so the feasible point it reaches depends on the SciPy and BLAS
+build: with SciPy 1.18.1 the 50-segment start has 1,143.588 kg against the
+stored 1,143.652 kg. The stored files define the cases.
 [ESA PyKEP transfer example](https://esa.github.io/pykep/notebooks/udp_sf_pl2pl.html)
 
 **CORT TG119.** Each variable is a beamlet fluence between 0 and 100 MU.
