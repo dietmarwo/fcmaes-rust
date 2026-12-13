@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Prefer a pocket whose anchor distances are short relative to existing routing legs.
+kind=designed
+strategy=rank
+anchor=random
+score=0 anchor depot successor + 1 max / -

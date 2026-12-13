@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Target customers whose outgoing arc accounts for a large share of their local travel scale.
+kind=designed
+strategy=rank
+anchor=depot
+score=successor successor depot + 1 max /

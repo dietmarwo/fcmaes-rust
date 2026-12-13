@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Rank removal saving relative to outgoing-arc scale so absolute route lengths carry less weight.
+kind=designed
+strategy=rank
+anchor=depot
+score=saving 0 max saving 0 max successor + 1 max /

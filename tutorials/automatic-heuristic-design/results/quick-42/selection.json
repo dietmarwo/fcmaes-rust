@@ -1,0 +1,3232 @@
+{
+  "trials": [
+    {
+      "id": "selection-n40-clustered-u91-s001-d1-drift-cold-36011",
+      "instance_name": "selection-n40-clustered-u91-s001-d1-drift",
+      "instance_sha256": "5d85564739778b8524c4cbff2df7a35b8ef1bcde0db47ba19112f57528d0f2ab",
+      "prior_sha256": "a13c40a8ee7203219df39b8cc813cadf562a1ecce92ac1d678d82f8dbebb8e53",
+      "customers": 40,
+      "fleet": 4,
+      "seed": 36011,
+      "warm": false,
+      "prior_cost": 75356
+    },
+    {
+      "id": "selection-n40-clustered-u91-s001-d1-drift-warm-36012",
+      "instance_name": "selection-n40-clustered-u91-s001-d1-drift",
+      "instance_sha256": "5d85564739778b8524c4cbff2df7a35b8ef1bcde0db47ba19112f57528d0f2ab",
+      "prior_sha256": "a13c40a8ee7203219df39b8cc813cadf562a1ecce92ac1d678d82f8dbebb8e53",
+      "customers": 40,
+      "fleet": 4,
+      "seed": 36012,
+      "warm": true,
+      "prior_cost": 75356
+    },
+    {
+      "id": "selection-n40-mixed-u86-s001-d1-churn-15-cold-36011",
+      "instance_name": "selection-n40-mixed-u86-s001-d1-churn-15",
+      "instance_sha256": "8eaeba7824c581c953e58302337b9dc520151b76ac944b6b7c37d071af6c7139",
+      "prior_sha256": "9d2a19a26e64d0ae128c4d45657e64d5a7aa52323e8812510605080225dc0740",
+      "customers": 40,
+      "fleet": 4,
+      "seed": 36011,
+      "warm": false,
+      "prior_cost": 104903
+    },
+    {
+      "id": "selection-n40-mixed-u86-s001-d1-churn-15-warm-36012",
+      "instance_name": "selection-n40-mixed-u86-s001-d1-churn-15",
+      "instance_sha256": "8eaeba7824c581c953e58302337b9dc520151b76ac944b6b7c37d071af6c7139",
+      "prior_sha256": "9d2a19a26e64d0ae128c4d45657e64d5a7aa52323e8812510605080225dc0740",
+      "customers": 40,
+      "fleet": 4,
+      "seed": 36012,
+      "warm": true,
+      "prior_cost": 104903
+    },
+    {
+      "id": "selection-n80-corridor-u97-s001-d3-unchanged-warm-36011",
+      "instance_name": "selection-n80-corridor-u97-s001-d3-unchanged",
+      "instance_sha256": "f9ed341b70e01a31eccbf3aa705236301dd0b5d2e46d822bccb531c7dedb9830",
+      "prior_sha256": "cb5f8cc71128b8fce4734c4d32c6336ce42e0961c7ab850fb7e87755a6e08330",
+      "customers": 80,
+      "fleet": 8,
+      "seed": 36011,
+      "warm": true,
+      "prior_cost": 108238
+    },
+    {
+      "id": "selection-n80-corridor-u97-s001-d3-unchanged-cold-36012",
+      "instance_name": "selection-n80-corridor-u97-s001-d3-unchanged",
+      "instance_sha256": "f9ed341b70e01a31eccbf3aa705236301dd0b5d2e46d822bccb531c7dedb9830",
+      "prior_sha256": "cb5f8cc71128b8fce4734c4d32c6336ce42e0961c7ab850fb7e87755a6e08330",
+      "customers": 80,
+      "fleet": 8,
+      "seed": 36012,
+      "warm": false,
+      "prior_cost": 108238
+    },
+    {
+      "id": "selection-n160-clustered-u91-s001-d3-churn-05-warm-36011",
+      "instance_name": "selection-n160-clustered-u91-s001-d3-churn-05",
+      "instance_sha256": "f23932546684eb72d82b7c3ee9bf09fc578c84c4fb97997277238b93af230026",
+      "prior_sha256": "240644cee66369cb0a572fc22a803819068ae64d6ed7f4d68a3a6d055910985d",
+      "customers": 160,
+      "fleet": 16,
+      "seed": 36011,
+      "warm": true,
+      "prior_cost": 292133
+    },
+    {
+      "id": "selection-n160-clustered-u91-s001-d3-churn-05-cold-36012",
+      "instance_name": "selection-n160-clustered-u91-s001-d3-churn-05",
+      "instance_sha256": "f23932546684eb72d82b7c3ee9bf09fc578c84c4fb97997277238b93af230026",
+      "prior_sha256": "240644cee66369cb0a572fc22a803819068ae64d6ed7f4d68a3a6d055910985d",
+      "customers": 160,
+      "fleet": 16,
+      "seed": 36012,
+      "warm": false,
+      "prior_cost": 292133
+    }
+  ],
+  "controls": [
+    {
+      "name": "baseline",
+      "policy": "baseline",
+      "selection": {
+        "score": 53.49643961069489,
+        "observations": [
+          {
+            "cost": 44905,
+            "calls": 0,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 44905,
+            "calls": 0,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 0,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 0,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 54928,
+            "calls": 0,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55121,
+            "calls": 0,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 140410,
+            "calls": 0,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 140337,
+            "calls": 0,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          }
+        ],
+        "behavior": [
+          0.8125,
+          0.372
+        ]
+      }
+    },
+    {
+      "name": "seed",
+      "policy": "seed",
+      "selection": {
+        "score": 53.51168463742113,
+        "observations": [
+          {
+            "cost": 45065,
+            "calls": 30,
+            "fallbacks": 15,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 44905,
+            "calls": 30,
+            "fallbacks": 13,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 30,
+            "fallbacks": 16,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 30,
+            "fallbacks": 12,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55339,
+            "calls": 30,
+            "fallbacks": 6,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55092,
+            "calls": 30,
+            "fallbacks": 6,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 140192,
+            "calls": 30,
+            "fallbacks": 1,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 139260,
+            "calls": 30,
+            "fallbacks": 1,
+            "error": null,
+            "routes": []
+          }
+        ],
+        "behavior": [
+          0.8068181818181819,
+          0.37625
+        ]
+      }
+    },
+    {
+      "name": "pfd",
+      "policy": "pfd",
+      "selection": {
+        "score": 53.783597748571445,
+        "observations": [
+          {
+            "cost": 45801,
+            "calls": 30,
+            "fallbacks": 29,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 45801,
+            "calls": 30,
+            "fallbacks": 30,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58722,
+            "calls": 30,
+            "fallbacks": 29,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 30,
+            "fallbacks": 30,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55004,
+            "calls": 30,
+            "fallbacks": 11,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 54935,
+            "calls": 30,
+            "fallbacks": 11,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 139543,
+            "calls": 30,
+            "fallbacks": 3,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 139892,
+            "calls": 30,
+            "fallbacks": 2,
+            "error": null,
+            "routes": []
+          }
+        ],
+        "behavior": [
+          0.7748579545454545,
+          0.39625
+        ]
+      }
+    },
+    {
+      "name": "ddd",
+      "policy": "ddd",
+      "selection": {
+        "score": 53.848293323271214,
+        "observations": [
+          {
+            "cost": 45801,
+            "calls": 30,
+            "fallbacks": 30,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 45801,
+            "calls": 30,
+            "fallbacks": 30,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58722,
+            "calls": 30,
+            "fallbacks": 30,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 30,
+            "fallbacks": 30,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55205,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55053,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 139743,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 140343,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          }
+        ],
+        "behavior": [
+          0.7833806818181819,
+          0.3875
+        ]
+      }
+    },
+    {
+      "name": "en",
+      "policy": "en",
+      "selection": {
+        "score": 53.708353818665145,
+        "observations": [
+          {
+            "cost": 45705,
+            "calls": 30,
+            "fallbacks": 22,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 45705,
+            "calls": 30,
+            "fallbacks": 21,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 30,
+            "fallbacks": 12,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 30,
+            "fallbacks": 17,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55031,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55075,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 140079,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 139264,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          }
+        ],
+        "behavior": [
+          0.7833806818181818,
+          0.3455
+        ]
+      }
+    },
+    {
+      "name": "designed",
+      "policy": "designed",
+      "selection": {
+        "score": 53.48047254776107,
+        "observations": [
+          {
+            "cost": 44905,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 44905,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55217,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55188,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 140165,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 139248,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          }
+        ],
+        "behavior": [
+          0.8139204545454546,
+          0.38025000000000003
+        ]
+      }
+    },
+    {
+      "name": "ddd_occupied",
+      "policy": {
+        "tuned": [
+          0.0,
+          0.9,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "selection": {
+        "score": 53.492292885148366,
+        "observations": [
+          {
+            "cost": 44905,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 44905,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55205,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55053,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 139743,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 140343,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          }
+        ],
+        "behavior": [
+          0.8089488636363638,
+          0.37125
+        ]
+      }
+    },
+    {
+      "name": "code30",
+      "policy": {
+        "code": 30
+      },
+      "selection": {
+        "score": 53.46487999768944,
+        "observations": [
+          {
+            "cost": 44905,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 44905,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58477,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 58229,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 55424,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 54918,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 139598,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          },
+          {
+            "cost": 138930,
+            "calls": 30,
+            "fallbacks": 0,
+            "error": null,
+            "routes": []
+          }
+        ],
+        "behavior": [
+          0.7940340909090908,
+          0.37
+        ]
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "name": "random",
+      "finalists": [
+        {
+          "train_index": 5,
+          "candidate": {
+            "name": "random-5",
+            "policy": {
+              "tuned": [
+                6.0,
+                0.8558703845338885,
+                13.098805699765549,
+                0.012165528817912219,
+                27.713223947909626
+              ]
+            },
+            "selection": {
+              "score": 53.49673349927305,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55127,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55052,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139966,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140437,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8004261363636364,
+                0.373
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 6,
+          "candidate": {
+            "name": "random-6",
+            "policy": {
+              "tuned": [
+                3.0,
+                0.8949027332468507,
+                1.767806925786445,
+                2.370229298711474,
+                30.914060861756457
+              ]
+            },
+            "selection": {
+              "score": 53.445786551300316,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55101,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55140,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139223,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139822,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8103693181818182,
+                0.37925
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 8,
+          "candidate": {
+            "name": "random-8",
+            "policy": {
+              "tuned": [
+                3.0,
+                0.9026521431762786,
+                37.08277103758293,
+                0.7788276898245774,
+                22.5712256243923
+              ]
+            },
+            "selection": {
+              "score": 53.445786551300316,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55101,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55140,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139223,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139822,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8103693181818182,
+                0.37925
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 9,
+          "candidate": {
+            "name": "random-9",
+            "policy": {
+              "tuned": [
+                3.0,
+                0.8419999859168896,
+                56.309804440328676,
+                2.9076568972618273,
+                59.85096562185524
+              ]
+            },
+            "selection": {
+              "score": 53.445786551300316,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55101,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55140,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139223,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139822,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8103693181818182,
+                0.37925
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "biteopt",
+      "finalists": [
+        {
+          "train_index": 12,
+          "candidate": {
+            "name": "biteopt-12",
+            "policy": {
+              "tuned": [
+                6.0,
+                0.8258454308083396,
+                16.8403709047477,
+                1.6429016024187626,
+                7.903508872929831
+              ]
+            },
+            "selection": {
+              "score": 53.49673349927305,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55127,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55052,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139966,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140437,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8004261363636364,
+                0.373
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 14,
+          "candidate": {
+            "name": "biteopt-14",
+            "policy": {
+              "tuned": [
+                6.0,
+                0.8298186731469315,
+                19.08421252355788,
+                0.5342171065567657,
+                9.2280481574764
+              ]
+            },
+            "selection": {
+              "score": 53.49673349927305,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55127,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55052,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139966,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140437,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8004261363636364,
+                0.373
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 15,
+          "candidate": {
+            "name": "biteopt-15",
+            "policy": {
+              "tuned": [
+                6.0,
+                0.81561251849232,
+                2.651076082004499,
+                1.1262542130274042,
+                12.771280616459114
+              ]
+            },
+            "selection": {
+              "score": 53.49673349927305,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55127,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55052,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139966,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140437,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8004261363636364,
+                0.373
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 2,
+          "candidate": {
+            "name": "biteopt-2",
+            "policy": {
+              "tuned": [
+                3.0,
+                0.8740489592982581,
+                31.542001993608274,
+                2.7961170414522214,
+                27.85141451402546
+              ]
+            },
+            "selection": {
+              "score": 53.445786551300316,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55101,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55140,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139223,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139822,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8103693181818182,
+                0.37925
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "de",
+      "finalists": [
+        {
+          "train_index": 0,
+          "candidate": {
+            "name": "de-0",
+            "policy": {
+              "tuned": [
+                0.0,
+                0.9,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "selection": {
+              "score": 53.492292885148366,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55205,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55053,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139743,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140343,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8089488636363638,
+                0.37125
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 6,
+          "candidate": {
+            "name": "de-6",
+            "policy": {
+              "tuned": [
+                -1.0,
+                0.8755633982063495,
+                48.889423042779725,
+                2.7154441184064853,
+                62.0743047020034
+              ]
+            },
+            "selection": {
+              "score": 53.492292885148366,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55205,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55053,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139743,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140343,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8089488636363638,
+                0.37125
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 7,
+          "candidate": {
+            "name": "de-7",
+            "policy": {
+              "tuned": [
+                -1.0,
+                0.8635192204969645,
+                54.28208332722624,
+                2.108247432650521,
+                64.0
+              ]
+            },
+            "selection": {
+              "score": 53.492292885148366,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55205,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55053,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139743,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140343,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8089488636363638,
+                0.37125
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 8,
+          "candidate": {
+            "name": "de-8",
+            "policy": {
+              "tuned": [
+                -1.0,
+                0.8876075759157346,
+                43.49676275833321,
+                2.4077657873253413,
+                62.94605014032312
+              ]
+            },
+            "selection": {
+              "score": 53.492292885148366,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55205,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55053,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139743,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140343,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8089488636363638,
+                0.37125
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "cma",
+      "finalists": [
+        {
+          "train_index": 15,
+          "candidate": {
+            "name": "cma-15",
+            "policy": {
+              "tuned": [
+                4.0,
+                1.0,
+                49.04675671340323,
+                1.545218821088889,
+                64.0
+              ]
+            },
+            "selection": {
+              "score": 53.47250721369996,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55023,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55140,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139794,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140086,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8068181818181819,
+                0.37274999999999997
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 0,
+          "candidate": {
+            "name": "cma-0",
+            "policy": {
+              "tuned": [
+                0.0,
+                0.9,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "selection": {
+              "score": 53.492292885148366,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55205,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55053,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139743,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140343,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8089488636363638,
+                0.37125
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 1,
+          "candidate": {
+            "name": "cma-1",
+            "policy": {
+              "tuned": [
+                -0.0,
+                0.8300671663064042,
+                50.55834591566817,
+                1.5287208337156613,
+                63.07197252231014
+              ]
+            },
+            "selection": {
+              "score": 53.492292885148366,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55205,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55053,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139743,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140343,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8089488636363638,
+                0.37125
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 3,
+          "candidate": {
+            "name": "cma-3",
+            "policy": {
+              "tuned": [
+                -1.0,
+                0.9822792508802302,
+                30.31971854623215,
+                1.3309577194806748,
+                23.74063699094957
+              ]
+            },
+            "selection": {
+              "score": 53.492292885148366,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55205,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55053,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139743,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140343,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8089488636363638,
+                0.37125
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "gp",
+      "finalists": [
+        {
+          "train_index": 1,
+          "candidate": {
+            "name": "gp-1",
+            "policy": {
+              "tuned": [
+                3.0,
+                0.9,
+                32.0,
+                1.5,
+                32.05
+              ]
+            },
+            "selection": {
+              "score": 53.445786551300316,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55101,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55140,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139223,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139822,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8103693181818182,
+                0.37925
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 4,
+          "candidate": {
+            "name": "gp-4",
+            "policy": {
+              "tuned": [
+                3.0,
+                0.9135192248497424,
+                19.17604729957426,
+                0.13838878520830822,
+                56.779361767554924
+              ]
+            },
+            "selection": {
+              "score": 53.445786551300316,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55101,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55140,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139223,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139822,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8103693181818182,
+                0.37925
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 5,
+          "candidate": {
+            "name": "gp-5",
+            "policy": {
+              "tuned": [
+                3.0,
+                0.9010773919774526,
+                21.653079759974442,
+                0.7610653147624813,
+                47.419050982001174
+              ]
+            },
+            "selection": {
+              "score": 53.445786551300316,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55101,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55140,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139223,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139822,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8103693181818182,
+                0.37925
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 9,
+          "candidate": {
+            "name": "gp-9",
+            "policy": {
+              "tuned": [
+                3.0,
+                0.8924893489071066,
+                23.92351556758534,
+                2.3509955285494697,
+                41.8465759653665
+              ]
+            },
+            "selection": {
+              "score": 53.445786551300316,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55101,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55140,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139223,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139822,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8103693181818182,
+                0.37925
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "finalists": [
+        {
+          "train_index": 13,
+          "candidate": {
+            "name": "code-13",
+            "policy": {
+              "code": 13
+            },
+            "selection": {
+              "score": 53.70622310559339,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 45789,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55061,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55218,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140359,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 141243,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.7975852272727273,
+                0.38625
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 12,
+          "candidate": {
+            "name": "code-12",
+            "policy": {
+              "code": 12
+            },
+            "selection": {
+              "score": 53.40771584684717,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 54918,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55063,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139297,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139560,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8096590909090909,
+                0.388
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 2,
+          "candidate": {
+            "name": "code-2",
+            "policy": {
+              "code": 2
+            },
+            "selection": {
+              "score": 53.500383670698774,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55179,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55092,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139761,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140479,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8096590909090909,
+                0.3385
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 6,
+          "candidate": {
+            "name": "code-6",
+            "policy": {
+              "code": 6
+            },
+            "selection": {
+              "score": 53.50332666592498,
+              "observations": [
+                {
+                  "cost": 45053,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 45053,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55034,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55163,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139205,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140156,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.7954545454545454,
+                0.36774999999999997
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "hybrid",
+      "finalists": [
+        {
+          "train_index": 12,
+          "candidate": {
+            "name": "hybrid-12",
+            "policy": {
+              "hybrid": [
+                0.9979325231710815,
+                0.736021595191087,
+                0.07013572492680734,
+                0.09341558019461542
+              ]
+            },
+            "selection": {
+              "score": 53.471275819932835,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55457,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 54981,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139876,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139233,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8046875,
+                0.36125
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 6,
+          "candidate": {
+            "name": "hybrid-6",
+            "policy": {
+              "hybrid": [
+                0.5974504450669107,
+                1.1879875623417087,
+                0.1553279264669019,
+                0.14182415195059891
+              ]
+            },
+            "selection": {
+              "score": 53.43661818299367,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55127,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55085,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139639,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139270,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8089488636363638,
+                0.37250000000000005
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 13,
+          "candidate": {
+            "name": "hybrid-13",
+            "policy": {
+              "hybrid": [
+                0.9092615778516483,
+                1.1260958382886135,
+                0.1265768098403668,
+                0.1541478581655662
+              ]
+            },
+            "selection": {
+              "score": 53.496232415566844,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55075,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 54917,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140503,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140393,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8139204545454545,
+                0.37925
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 2,
+          "candidate": {
+            "name": "hybrid-2",
+            "policy": {
+              "hybrid": [
+                0.8904798739058971,
+                1.9338490471867844,
+                0.18942532340778298,
+                0.2712592929709116
+              ]
+            },
+            "selection": {
+              "score": 53.389040516015505,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 54958,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 54978,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139311,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139231,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8125,
+                0.372
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "map_elites",
+      "finalists": [
+        {
+          "train_index": 12,
+          "candidate": {
+            "name": "map_elites-12",
+            "policy": {
+              "tuned": [
+                5.0,
+                0.846715547969922,
+                15.6128338830261,
+                0.0,
+                29.21788709646173
+              ]
+            },
+            "selection": {
+              "score": 53.46640657016801,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55219,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55019,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139787,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139748,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8018465909090909,
+                0.366
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 6,
+          "candidate": {
+            "name": "map_elites-6",
+            "policy": {
+              "tuned": [
+                3.0,
+                0.8949027332468507,
+                1.767806925786445,
+                2.370229298711474,
+                30.914060861756457
+              ]
+            },
+            "selection": {
+              "score": 53.445786551300316,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55101,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55140,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139223,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139822,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8103693181818182,
+                0.37925
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 4,
+          "candidate": {
+            "name": "map_elites-4",
+            "policy": {
+              "tuned": [
+                -0.0,
+                0.9113545048191478,
+                13.490975217422154,
+                2.2760158214819732,
+                27.63495994462741
+              ]
+            },
+            "selection": {
+              "score": 53.492292885148366,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55205,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55053,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139743,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 140343,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8089488636363638,
+                0.37125
+              ]
+            }
+          }
+        },
+        {
+          "train_index": 7,
+          "candidate": {
+            "name": "map_elites-7",
+            "policy": {
+              "tuned": [
+                5.0,
+                0.9854648784541056,
+                5.469790501402777,
+                1.442466564088363,
+                43.43164746544815
+              ]
+            },
+            "selection": {
+              "score": 53.427066199757775,
+              "observations": [
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 44905,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 58229,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 55092,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 54958,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139325,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                },
+                {
+                  "cost": 139798,
+                  "calls": 30,
+                  "fallbacks": 0,
+                  "error": null,
+                  "routes": []
+                }
+              ],
+              "behavior": [
+                0.8188920454545454,
+                0.37825000000000003
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "objective_calls": 40,
+  "trial_solves": 320
+}

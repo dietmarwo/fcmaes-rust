@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Add modest seeded noise to relative proximity to explore nearby alternate removal sets.
+kind=designed
+strategy=rank
+anchor=random
+score=depot depot anchor + 1 max / noise 0.25 * +

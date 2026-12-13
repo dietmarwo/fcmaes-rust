@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Use the bootstrap feature combination with bounded cost ratios and a small seeded tie breaker.
+kind=designed
+strategy=rank
+anchor=random
+score=0 anchor anchor depot + 1 max / - saving 0 max saving 0 max depot + 1 max / 0.9 * + demand log1p 0.12 * + noise 0.06 * +

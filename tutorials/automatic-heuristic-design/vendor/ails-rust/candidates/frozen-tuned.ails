@@ -1,0 +1,4 @@
+AILS-CANDIDATE 1
+kind=tuned
+base=seed
+walk_threshold=0.5

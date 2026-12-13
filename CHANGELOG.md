@@ -8,6 +8,10 @@ phase, with breaking changes called out explicitly.
 
 ### Added
 
+- [Automatic heuristic design](tutorials/automatic-heuristic-design/README.md)
+  uses native Rust optimizers to tune a fixed-fleet routing solver, replay
+  archived AI designs and evaluate a MAP-Elites portfolio on separate days.
+
 - Eight [high-dimensional application examples](examples/high_dimensional/README.md)
   (120 to 6,392 variables: CEC 2011 dispatch, MOPTA08, Earth–Mars transfers,
   CORT TG119, MuJoCo Ant and Humanoid) compare Rust BiteOpt, DE, CR-FM-NES

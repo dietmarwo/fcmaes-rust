@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Mix high demand with a preference for remote customers on short outgoing arcs.
+kind=designed
+strategy=rank
+anchor=depot
+score=demand log1p 0.6 * depot depot successor + 1 max / +

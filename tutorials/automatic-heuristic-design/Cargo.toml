@@ -1,0 +1,20 @@
+[package]
+name = "automatic-heuristic-design"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+license = "MIT"
+description = "Tune and validate fixed-fleet routing heuristics in native Rust"
+
+[workspace]
+members = ["vendor/ails-rust"]
+
+[dependencies]
+fcmaes-core = { path = "../../crates/fcmaes-core" }
+fcmaes-surrogate = { path = "../../crates/fcmaes-surrogate" }
+ails-rust = { path = "vendor/ails-rust" }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"

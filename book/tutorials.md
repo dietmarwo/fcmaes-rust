@@ -6,7 +6,7 @@ decision vector and constraints, choose an execution model, keep independent
 validation cases, record raw evidence, and render deterministic figures.
 
 Use the chapters in the sidebar instead of reading one long index. The
-twenty-two application tutorials cover:
+twenty-three application tutorials cover:
 
 | Tutorial | Main optimization ideas |
 |---|---|
@@ -29,6 +29,7 @@ twenty-two application tutorials cover:
 | Phased-array codebook | quantized controls, robust retry, constrained MODE, descriptor-gated MAP-Elites |
 | Bilevel energy hub | embedded pure-Rust LP, discrete outer sizing, robust retry, MODE, chronological H₂ replay |
 | Field-service routing | assignment and priority random keys, robust scenarios, constrained MODE, descriptor-gated MAP-Elites |
+| Automatic heuristic design | tune a routing algorithm, compare archived AI rules and test a contextual portfolio on new delivery days |
 | Water-network scheduling | stepwise hydraulics, quantized controls, safety overrides, constrained MODE, descriptor validation |
 | Truss topology and sizing | exact-k topology decoding, typed FEM failures, scalar retry, constrained MODE, removal-robustness gate |
 | Network coverage | 4,000 binary decisions, certified graph covers, native group-pair scoring, and a measured specialist-baseline comparison |

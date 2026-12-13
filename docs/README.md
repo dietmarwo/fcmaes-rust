@@ -33,7 +33,7 @@ API examples, and primary algorithm references are in the
 | [Examples](examples.md) | Every native binary, data input, GTOP problem, monitor, and benchmark |
 | [Combinatorial encodings](combinatorial-encodings.md) | Turning fixed real vectors into integers, categories, subsets, permutations, partitions, and repaired schedules |
 | [Buckingham–Pi](buckingham-pi.md) | Numerical dimensional analysis, holdout scoring, BiteOpt retry, and MODE |
-| [Application tutorials](../tutorials/README.md) | Twenty-two native optimization applications, including simulation, astrodynamics, circuit analysis, structural topology, policy search, ML hyperparameter tuning, embedded LPs, and custom-backend verification |
+| [Application tutorials](../tutorials/README.md) | Twenty-three native optimization applications, including simulation, astrodynamics, circuit analysis, structural topology, policy search, ML hyperparameter tuning, embedded LPs, and custom-backend verification |
 | [Development](development.md) | Formatting, linting, tests, coverage, rustdoc, and extension points |
 
 ## Implemented Rust surface
@@ -52,7 +52,7 @@ API examples, and primary algorithm references are in the
   damped control, F-8, and Lotka-Volterra.
 - Tested real-vector decoders for integers, categories, Booleans, random-key
   permutations, fixed-cardinality subsets, partitions, and ordered times.
-- Twenty-two standalone native application tutorials, including a PGPE/CR-FM-NES
+- Twenty-three standalone native application tutorials, including a PGPE/CR-FM-NES
   neural policy-search showcase, staged pykep-core GTOC1 optimization,
   validated thevenin transient gate-driver optimization,
   validation-aware SmartCore hyperparameter optimization, and robust

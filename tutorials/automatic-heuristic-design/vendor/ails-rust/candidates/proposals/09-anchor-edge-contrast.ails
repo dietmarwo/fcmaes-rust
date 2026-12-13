@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Compare outgoing arc length with anchor distance to identify a possible alternate attachment.
+kind=designed
+strategy=rank
+anchor=random
+score=successor anchor - successor anchor + 1 max /

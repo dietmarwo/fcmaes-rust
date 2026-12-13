@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Prioritize high-demand customers with long outbound arcs relative to depot distance.
+kind=designed
+strategy=rank
+anchor=depot
+score=demand log1p successor successor depot + 1 max / *

@@ -38,7 +38,7 @@ examples, networking dependencies, and large example data are excluded from
 the Python package. Native Rust applications can depend only on `fcmaes-core`
 unless they need the internal GTOP catalog.
 
-The twenty-two application directories below `tutorials/` are standalone Cargo
+The twenty-three application directories below `tutorials/` are standalone Cargo
 workspaces, not root members. This isolates application dependencies and
 result artifacts while reusing the local core. Their complete, canonical list
 is the [tutorial index](../tutorials/README.md); keeping the list there avoids
@@ -146,7 +146,7 @@ The following are implemented in Rust:
   material-flow, flexible job-shop/harvesting, spherical t-design,
   transfer-scheduling, Buckingham–Pi dimensional analysis, damp-control, F-8,
   and Lotka-Volterra drivers.
-- Twenty-two standalone application tutorials covering the domains listed in
+- Twenty-three standalone application tutorials covering the domains listed in
   the [tutorial index](../tutorials/README.md). The ventilation backend is deliberately educational and is
   accompanied by reference, held-out, and grid-sensitivity evidence rather
   than engineering claims.

@@ -433,6 +433,7 @@ jobs:
           - phased-array-codebook
           - energy-hub-bilevel
           - field-service-routing
+          - automatic-heuristic-design
           - water-network-scheduling
           - truss-sizing
           - network-coverage
@@ -458,6 +459,14 @@ jobs:
           cargo clippy --manifest-path tutorials/${{ matrix.tutorial }}/Cargo.toml --all-targets -- -D warnings
       - name: cargo test
         run: cargo test --manifest-path tutorials/${{ matrix.tutorial }}/Cargo.toml
+      - name: Run and replay the heuristic design smoke experiment
+        if: matrix.tutorial == 'automatic-heuristic-design'
+        working-directory: tutorials/automatic-heuristic-design
+        run: |
+          cargo run --release --locked -- run --profile smoke --threads 2 --out results/ci-smoke
+          cargo run --release --locked -- verify --threads 1 --out results/ci-smoke
+          python3 plot_results.py --check
+          cargo test --release --locked -p ails-rust
       # The prompt tutorials in optimization-jobs build these workers with
       # --features job-worker; the default build above keeps the original CLI.
       - name: Optional application job worker (clippy)

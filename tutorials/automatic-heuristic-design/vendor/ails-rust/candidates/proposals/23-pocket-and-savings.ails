@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Favor removals that combine a strong pocket match with a substantial normalized saving.
+kind=designed
+strategy=rank
+anchor=random
+score=depot depot anchor + 1 max / saving 0 max saving 0 max successor + depot + 1 max / min

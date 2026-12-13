@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="724" viewBox="0 0 1000 724" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Routing cost change by test day</title>
+<desc id="chart-desc">Quick profile, search seed 42. The frozen selected single policy is compared with the AILS-II baseline on 12 matched trials. Negative values indicate lower cost. Mean +0.08%. 5 cheaper, 1 tied, 6 costlier. 40 customers, clustered, 86% fleet utilization, unchanged. Cold +0.50%. Warm +0.50%. 40 customers, corridor, 97% fleet utilization, 5% churn. Cold +0.11%. Warm 0.00%. 80 customers, clustered, 91% fleet utilization, 15% churn. Cold +0.72%. Warm −0.19%. 80 customers, corridor, 86% fleet utilization, location drift. Cold −0.50%. Warm +0.15%. 160 customers, clustered, 97% fleet utilization, 5% churn. Cold −0.22%. Warm −0.89%. 160 customers, mixed, 86% fleet utilization, 15% churn. Cold +1.17%. Warm −0.41%.</desc>
+<rect x="1" y="1" width="998" height="722" rx="18" fill="#ffffff" stroke="#c7d5df"/>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<text x="36" y="34" font-size="12" fill="#15656d" font-weight="700" text-anchor="start">QUICK PROFILE  /  SEARCH SEED 42</text>
+<text x="36" y="72" font-size="34" fill="#172635" font-weight="730" text-anchor="start">Routing cost change by test day</text>
+<text x="37" y="100" font-size="16" fill="#4d6072" font-weight="400" text-anchor="start">Frozen selected single policy vs. AILS-II baseline</text>
+<circle cx="795.00" cy="94" r="6" fill="#15656d" stroke="#fff" stroke-width="1.5"/>
+<text x="809" y="99" font-size="13" fill="#15656d" font-weight="650" text-anchor="start">Cold start</text>
+<path d="M 888.00 87 l 7 7 -7 7 -7 -7 z" fill="#a44722" stroke="#fff" stroke-width="1.5"/>
+<text x="902" y="99" font-size="13" fill="#a44722" font-weight="650" text-anchor="start">Warm start</text>
+<rect x="35" y="120" width="930" height="51" rx="8" fill="#eaf3f3"/>
+<text x="53" y="153" font-size="25" fill="#15656d" font-weight="740" text-anchor="start">+0.08%</text>
+<text x="166" y="151" font-size="15" fill="#172635" font-weight="400" text-anchor="start">mean change across 12 matched trials</text>
+<text x="946" y="151" font-size="15" fill="#172635" font-weight="400" text-anchor="end">5 cheaper  ·  1 tied  ·  6 costlier</text>
+<text x="38" y="207" font-size="12" fill="#4d6072" font-weight="700" text-anchor="start">DISPATCH DAY</text>
+<text x="312" y="207" font-size="13" fill="#4d6072" font-weight="400" text-anchor="start">← Cheaper</text>
+<text x="788" y="207" font-size="13" fill="#4d6072" font-weight="400" text-anchor="end">Costlier →</text>
+<text x="866" y="207" font-size="12" fill="#15656d" font-weight="750" text-anchor="end">COLD</text>
+<text x="948" y="207" font-size="12" fill="#a44722" font-weight="750" text-anchor="end">WARM</text>
+<rect x="35" y="222" width="930" height="119" rx="8" fill="#f3f6f9"/>
+<line x1="122.00" y1="282.00" x2="950.00" y2="282.00" stroke="#dce5ec" stroke-width="1"/>
+<text x="77" y="281" font-size="22" fill="#172635" font-weight="750" text-anchor="middle">40</text>
+<text x="77" y="298" font-size="11" fill="#4d6072" font-weight="400" text-anchor="middle">customers</text>
+<rect x="35" y="353" width="930" height="119" rx="8" fill="#f3f6f9"/>
+<line x1="122.00" y1="413.00" x2="950.00" y2="413.00" stroke="#dce5ec" stroke-width="1"/>
+<text x="77" y="412" font-size="22" fill="#172635" font-weight="750" text-anchor="middle">80</text>
+<text x="77" y="429" font-size="11" fill="#4d6072" font-weight="400" text-anchor="middle">customers</text>
+<rect x="35" y="484" width="930" height="119" rx="8" fill="#f3f6f9"/>
+<line x1="122.00" y1="544.00" x2="950.00" y2="544.00" stroke="#dce5ec" stroke-width="1"/>
+<text x="77" y="543" font-size="22" fill="#172635" font-weight="750" text-anchor="middle">160</text>
+<text x="77" y="560" font-size="11" fill="#4d6072" font-weight="400" text-anchor="middle">customers</text>
+<line x1="312.00" y1="222.00" x2="312.00" y2="607.00" stroke="#d4dee7" stroke-width="1"/>
+<text x="312.0" y="628" font-size="12" fill="#4d6072" font-weight="700" text-anchor="middle">−1.5</text>
+<line x1="391.33" y1="222.00" x2="391.33" y2="607.00" stroke="#d4dee7" stroke-width="1"/>
+<text x="391.33" y="628" font-size="12" fill="#4d6072" font-weight="700" text-anchor="middle">−1.0</text>
+<line x1="470.67" y1="222.00" x2="470.67" y2="607.00" stroke="#d4dee7" stroke-width="1"/>
+<text x="470.67" y="628" font-size="12" fill="#4d6072" font-weight="700" text-anchor="middle">−0.5</text>
+<line x1="550.00" y1="222.00" x2="550.00" y2="607.00" stroke="#52697b" stroke-width="1.7" stroke-dasharray="5 5"/>
+<text x="550.0" y="628" font-size="12" fill="#4d6072" font-weight="700" text-anchor="middle">0</text>
+<line x1="629.33" y1="222.00" x2="629.33" y2="607.00" stroke="#d4dee7" stroke-width="1"/>
+<text x="629.33" y="628" font-size="12" fill="#4d6072" font-weight="700" text-anchor="middle">+0.5</text>
+<line x1="708.67" y1="222.00" x2="708.67" y2="607.00" stroke="#d4dee7" stroke-width="1"/>
+<text x="708.67" y="628" font-size="12" fill="#4d6072" font-weight="700" text-anchor="middle">+1.0</text>
+<line x1="788.00" y1="222.00" x2="788.00" y2="607.00" stroke="#d4dee7" stroke-width="1"/>
+<text x="788.0" y="628" font-size="12" fill="#4d6072" font-weight="700" text-anchor="middle">+1.5</text>
+<text x="132" y="249" font-size="15" fill="#172635" font-weight="720" text-anchor="start">Clustered</text>
+<text x="132" y="267" font-size="11" fill="#4d6072" font-weight="400" text-anchor="start">86% utilization · unchanged</text>
+<line x1="629.68" y1="242.00" x2="629.68" y2="262.00" stroke="#8295a6" stroke-width="1.5"/>
+<circle cx="629.68" cy="242" r="6" fill="#15656d" stroke="#fff" stroke-width="1.5"/>
+<path d="M 629.68 255 l 7 7 -7 7 -7 -7 z" fill="#a44722" stroke="#fff" stroke-width="1.5"/>
+<text x="866" y="257" font-size="15" fill="#15656d" font-weight="680" text-anchor="end">+0.50%</text>
+<text x="948" y="257" font-size="15" fill="#a44722" font-weight="680" text-anchor="end">+0.50%</text>
+<text x="132" y="309" font-size="15" fill="#172635" font-weight="720" text-anchor="start">Corridor</text>
+<text x="132" y="327" font-size="11" fill="#4d6072" font-weight="400" text-anchor="start">97% utilization · 5% churn</text>
+<line x1="567.48" y1="302.00" x2="550.00" y2="322.00" stroke="#8295a6" stroke-width="1.5"/>
+<circle cx="567.48" cy="302" r="6" fill="#15656d" stroke="#fff" stroke-width="1.5"/>
+<path d="M 550.00 315 l 7 7 -7 7 -7 -7 z" fill="#a44722" stroke="#fff" stroke-width="1.5"/>
+<text x="866" y="317" font-size="15" fill="#15656d" font-weight="680" text-anchor="end">+0.11%</text>
+<text x="948" y="317" font-size="15" fill="#a44722" font-weight="680" text-anchor="end">0.00%</text>
+<text x="132" y="380" font-size="15" fill="#172635" font-weight="720" text-anchor="start">Clustered</text>
+<text x="132" y="398" font-size="11" fill="#4d6072" font-weight="400" text-anchor="start">91% utilization · 15% churn</text>
+<line x1="664.11" y1="373.00" x2="520.12" y2="393.00" stroke="#8295a6" stroke-width="1.5"/>
+<circle cx="664.11" cy="373" r="6" fill="#15656d" stroke="#fff" stroke-width="1.5"/>
+<path d="M 520.12 386 l 7 7 -7 7 -7 -7 z" fill="#a44722" stroke="#fff" stroke-width="1.5"/>
+<text x="866" y="388" font-size="15" fill="#15656d" font-weight="680" text-anchor="end">+0.72%</text>
+<text x="948" y="388" font-size="15" fill="#a44722" font-weight="680" text-anchor="end">−0.19%</text>
+<text x="132" y="440" font-size="15" fill="#172635" font-weight="720" text-anchor="start">Corridor</text>
+<text x="132" y="458" font-size="11" fill="#4d6072" font-weight="400" text-anchor="start">86% utilization · location drift</text>
+<line x1="470.77" y1="433.00" x2="574.26" y2="453.00" stroke="#8295a6" stroke-width="1.5"/>
+<circle cx="470.77" cy="433" r="6" fill="#15656d" stroke="#fff" stroke-width="1.5"/>
+<path d="M 574.26 446 l 7 7 -7 7 -7 -7 z" fill="#a44722" stroke="#fff" stroke-width="1.5"/>
+<text x="866" y="448" font-size="15" fill="#15656d" font-weight="680" text-anchor="end">−0.50%</text>
+<text x="948" y="448" font-size="15" fill="#a44722" font-weight="680" text-anchor="end">+0.15%</text>
+<text x="132" y="511" font-size="15" fill="#172635" font-weight="720" text-anchor="start">Clustered</text>
+<text x="132" y="529" font-size="11" fill="#4d6072" font-weight="400" text-anchor="start">97% utilization · 5% churn</text>
+<line x1="514.66" y1="504.00" x2="408.19" y2="524.00" stroke="#8295a6" stroke-width="1.5"/>
+<circle cx="514.66" cy="504" r="6" fill="#15656d" stroke="#fff" stroke-width="1.5"/>
+<path d="M 408.19 517 l 7 7 -7 7 -7 -7 z" fill="#a44722" stroke="#fff" stroke-width="1.5"/>
+<text x="866" y="519" font-size="15" fill="#15656d" font-weight="680" text-anchor="end">−0.22%</text>
+<text x="948" y="519" font-size="15" fill="#a44722" font-weight="680" text-anchor="end">−0.89%</text>
+<text x="132" y="571" font-size="15" fill="#172635" font-weight="720" text-anchor="start">Mixed</text>
+<text x="132" y="589" font-size="11" fill="#4d6072" font-weight="400" text-anchor="start">86% utilization · 15% churn</text>
+<line x1="736.17" y1="564.00" x2="484.64" y2="584.00" stroke="#8295a6" stroke-width="1.5"/>
+<circle cx="736.17" cy="564" r="6" fill="#15656d" stroke="#fff" stroke-width="1.5"/>
+<path d="M 484.64 577 l 7 7 -7 7 -7 -7 z" fill="#a44722" stroke="#fff" stroke-width="1.5"/>
+<text x="866" y="579" font-size="15" fill="#15656d" font-weight="680" text-anchor="end">+1.17%</text>
+<text x="948" y="579" font-size="15" fill="#a44722" font-weight="680" text-anchor="end">−0.41%</text>
+<text x="550" y="654" font-size="14" fill="#172635" font-weight="650" text-anchor="middle">Cost change vs. baseline (%)</text>
+<line x1="36.00" y1="672.00" x2="964.00" y2="672.00" stroke="#dae4ed" stroke-width="1"/>
+<text x="36" y="694" font-size="12" fill="#4d6072" font-weight="400" text-anchor="start">Change = 100 × (selected cost ÷ baseline cost − 1).</text>
+<text x="964" y="694" font-size="12" fill="#4d6072" font-weight="400" text-anchor="end">Utilization = total demand ÷ total fleet capacity.</text>
+</g>
+</svg>

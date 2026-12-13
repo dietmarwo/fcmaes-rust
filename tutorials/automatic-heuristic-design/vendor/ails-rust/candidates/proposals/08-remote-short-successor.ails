@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Target remote customers currently attached by a short outgoing arc.
+kind=designed
+strategy=rank
+anchor=depot
+score=depot depot successor + 1 max /

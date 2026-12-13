@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Use an independent seeded score per customer as a rank-strategy uniform-removal control.
+kind=designed
+strategy=rank
+anchor=depot
+score=noise

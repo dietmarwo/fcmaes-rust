@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Center on the largest demand and prefer nearby customers with high demand.
+kind=designed
+strategy=rank
+anchor=demand
+score=demand log1p depot depot anchor + 1 max / *

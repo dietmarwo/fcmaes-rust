@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Allow either a strong anchor pocket or large normalized saving to justify removal.
+kind=designed
+strategy=rank
+anchor=random
+score=depot depot anchor + 1 max / saving 0 max saving 0 max depot + 1 max / max
