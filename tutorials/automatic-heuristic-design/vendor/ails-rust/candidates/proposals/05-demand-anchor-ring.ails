@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Favor a band around the high-demand anchor using a relative, bounded distance.
+kind=designed
+strategy=rank
+anchor=demand
+score=0 anchor anchor depot + 1 max / 0.35 - abs -

@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Prioritize high demand with relative proximity as a secondary consideration.
+kind=designed
+strategy=rank
+anchor=demand
+score=demand log1p anchor anchor depot + 1 max / 0.3 * -

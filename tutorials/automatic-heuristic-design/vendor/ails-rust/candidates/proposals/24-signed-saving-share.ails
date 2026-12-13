@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Preserve the sign of removal saving under rounded distance while bounding the ratio.
+kind=designed
+strategy=rank
+anchor=depot
+score=saving saving abs depot + successor + 1 max /

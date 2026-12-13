@@ -1,0 +1,3 @@
+# The archived source and provenance hashes describe the exact bytes.
+candidates/**/*.ails -text
+candidates/proposals/provenance.json -text

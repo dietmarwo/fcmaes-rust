@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Concentrate on the anchor route and rank its customers by normalized removal saving.
+kind=designed
+strategy=rank
+anchor=random
+score=same_route 1.25 * saving 0 max saving 0 max depot + 1 max / +

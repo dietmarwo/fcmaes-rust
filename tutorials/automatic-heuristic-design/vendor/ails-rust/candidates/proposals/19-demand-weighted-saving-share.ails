@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Relate the magnitude of released demand to the normalized removal saving.
+kind=designed
+strategy=rank
+anchor=depot
+score=demand sqrt saving 0 max saving 0 max depot + successor + 1 max / *

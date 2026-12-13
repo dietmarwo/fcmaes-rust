@@ -225,7 +225,7 @@ The existing optimizer guidance includes the 0.1.4 additions: audited
 multi-objective quality indicators, schedule-independent retry seeds, exact
 ragged MAP-Elites grid layouts, non-dominated-sort/crowding utilities, the
 optimizer-boundary evidence, and the Foundations and Lennard-Jones studies.
-The twenty-two application tutorials, Foundations, and the operational
+The twenty-three application tutorials, Foundations, and the operational
 [job API](tutorials/job-api/README.md) and
 [surrogate](tutorials/surrogate/README.md) tutorials serve different
 purposes; do not count the operational tutorials as application benchmarks.
@@ -1390,7 +1390,7 @@ Archive guidance:
 
 ## Lessons from the application tutorials
 
-The twenty-two standalone tutorials are implementation references for expensive
+The twenty-three standalone tutorials are implementation references for expensive
 native objectives. They keep application dependencies outside the root
 workspace and demonstrate these transferable choices:
 
@@ -1415,6 +1415,7 @@ workspace and demonstrate these transferable choices:
 | Phased-array codebook | Quantized phase/attenuation registers and element failures | Cross-check direct and FFT kernels, optimize hardware codes rather than ideal phases, and apply the descriptor gate on the archive's exact native layout. |
 | Bilevel energy hub | Discontinuous sizing around a convex dispatch problem | Solve the inner LP to optimality, optimize only the outer nonconvex choices, and report candidate calls, LP solves, and pivots separately. |
 | Field-service routing | Assignment/permutation plateaus and disrupted task sets | Prove decoder invariants, validate hard feasibility on disrupted scenarios, and skip QD when coverage or retention fails. |
+| Automatic heuristic design | Expensive routing evaluations, discrete parameters and noisy local search | Reuse the same cases and seeds, check every route and freeze a policy before evaluating new days. |
 | Water-network scheduling | Quantized controls with hydraulic state memory | Separate DDA optimization from PDA validation, record hydraulic failures, and reject repertoires that migrate under unseen demand. |
 | Truss topology and sizing | Exact-cardinality topology plus mechanisms and conditioning | Decode exact-k structures, classify FEM failures, and test removal robustness instead of replacing mechanisms with arbitrary large stresses. |
 | Network coverage | Large binary submodular structure with available certificates | Run exact tiny oracles and specialist greedy/certificate baselines before generic search; publish the specialist win when MODE is dominated. |
@@ -1781,7 +1782,7 @@ reach a global optimum are not security defects.
   continuous optimizer trial dimensionally valid.
 - `foundations/README.md`: standard scalar/multi-objective suites, indicator
   evidence, Lennard-Jones scaling, and the seven-step lesson ladder.
-- `tutorials/README.md`: all twenty-two native application-optimization
+- `tutorials/README.md`: all twenty-three native application-optimization
   tutorials, MODE/MAP-Elites selection, stochastic validation, parallelism
   ownership, split-brain protocols, and the Diffsol gradient counterexample.
 - `tutorials/ml-hyperparameter-tuning/`: native probability forests,

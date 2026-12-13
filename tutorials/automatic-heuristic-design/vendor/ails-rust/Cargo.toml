@@ -1,0 +1,14 @@
+[package]
+name = "ails-rust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+publish = false
+description = "Native AILS-II and AILS-AHD CVRP engine snapshot for the routing tutorial"
+
+[features]
+move-replay = []
+
+[build-dependencies]
+sha2 = "0.10"

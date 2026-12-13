@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Probe whether randomized low-demand removals on long outgoing arcs reinsert more flexibly.
+kind=designed
+strategy=rank
+anchor=depot
+score=successor successor depot + 1 max / demand log1p 0.2 * - noise 0.35 * +

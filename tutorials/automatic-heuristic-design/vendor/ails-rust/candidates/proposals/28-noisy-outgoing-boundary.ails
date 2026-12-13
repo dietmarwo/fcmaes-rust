@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Perturb the relative outgoing-arc score to avoid repeatedly selecting the same boundary points.
+kind=designed
+strategy=rank
+anchor=depot
+score=successor successor depot + 1 max / noise 0.2 * +

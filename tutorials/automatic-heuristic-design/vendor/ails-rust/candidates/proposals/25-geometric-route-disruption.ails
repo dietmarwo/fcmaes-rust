@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Multiply normalized anchor proximity by normalized outgoing-edge length.
+kind=designed
+strategy=rank
+anchor=random
+score=depot depot anchor + 1 max / successor successor depot + 1 max / *

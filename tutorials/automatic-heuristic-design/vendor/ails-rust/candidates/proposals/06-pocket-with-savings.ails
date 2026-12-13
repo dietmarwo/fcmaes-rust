@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Use bounded pocket proximity and favor customers whose removal saves a large share of depot travel.
+kind=designed
+strategy=rank
+anchor=random
+score=0 anchor anchor depot + 1 max / - saving 0 max saving 0 max depot + 1 max / 0.8 * +

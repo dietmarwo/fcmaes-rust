@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Score anchor proximity as a share of anchor-plus-depot distance.
+kind=designed
+strategy=rank
+anchor=random
+score=0 anchor anchor depot + 1 max / -

@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Prefer low-demand customers on the anchor route to test small within-route disruptions.
+kind=designed
+strategy=rank
+anchor=random
+score=same_route 0.65 * 1 demand 1 + / + depot depot anchor + 1 max / 0.45 * +

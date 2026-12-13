@@ -1,0 +1,39 @@
+{
+  "threads": 8,
+  "training": [
+    {
+      "name": "random",
+      "seconds": 8.249023738
+    },
+    {
+      "name": "biteopt",
+      "seconds": 7.947393348
+    },
+    {
+      "name": "de",
+      "seconds": 7.588856904
+    },
+    {
+      "name": "cma",
+      "seconds": 6.441117238
+    },
+    {
+      "name": "gp",
+      "seconds": 5.702875998
+    },
+    {
+      "name": "code",
+      "seconds": 4.833571556
+    },
+    {
+      "name": "hybrid",
+      "seconds": 5.336112056
+    },
+    {
+      "name": "map_elites",
+      "seconds": 5.6045781120000004
+    }
+  ],
+  "selection_seconds": 13.88035932,
+  "test_seconds": 8.824819828
+}

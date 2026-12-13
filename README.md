@@ -166,7 +166,7 @@ optimizer backend.
 | `examples` (`fcmaes-examples`) | Native GTOP problems, application objectives, benchmarks, and executable examples |
 | `fcmaes-py` | Optional PyO3 extension for embedding the Rust implementation in a Python package |
 | `foundations/` | Standalone standard suites, Lennard-Jones scaling, audited quality indicators, and seven compact lessons |
-| `tutorials/*` | Twenty-two standalone application workspaces spanning simulation, astrodynamics, circuits, mechanics, energy, routing, hydraulics, ML, and other domains; see the [tutorial index](tutorials/README.md) |
+| `tutorials/*` | Twenty-three standalone application workspaces spanning simulation, astrodynamics, circuits, mechanics, energy, routing, hydraulics, ML, and other domains; see the [tutorial index](tutorials/README.md) |
 
 Only two registry artifacts are published: `fcmaes-core` on crates.io and the
 `fcmaes-rust` binding distribution on PyPI. `fcmaes-gtop` is an internal
@@ -183,7 +183,7 @@ New users can start with the
 ZDT1–4/ZDT6, DTLZ1–7, a Lennard-Jones scaling study, a seven-step lesson ladder, and exact/typed-sampled
 multi-objective quality indicators. `foundations/` is a user guide rather than
 an application tutorial, so the simulator-in-the-loop tutorial count remains
-twenty-two.
+twenty-three.
 
 The [optimizer-boundary guide](docs/optimizer-boundary.md) records why the
 core stops at bounded gradient-free global methods and evidence utilities.
@@ -422,6 +422,7 @@ python examples/python/test_cma.py
 - [Hardware-quantized phased-array codebook tutorial](tutorials/phased-array-codebook/README.md)
 - [Bilevel energy-hub sizing tutorial](tutorials/energy-hub-bilevel/README.md)
 - [Random-key field-service routing tutorial](tutorials/field-service-routing/README.md)
+- [Automatic heuristic design for vehicle routing](tutorials/automatic-heuristic-design/README.md)
 - [Water-network pump-scheduling tutorial](tutorials/water-network-scheduling/README.md)
 - [Truss topology and catalogue-section sizing tutorial](tutorials/truss-sizing/README.md)
 - [Weighted network-coverage tutorial](tutorials/network-coverage/README.md)

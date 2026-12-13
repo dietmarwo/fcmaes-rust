@@ -1,0 +1,525 @@
+{
+  "schema": 1,
+  "stage": 6,
+  "generator": "OpenAI Codex",
+  "track": "offline code design",
+  "bootstrap": {
+    "source": "candidates/frozen-designed.ails",
+    "sha256": "33c2e1a67eac2c2572ed0cfaae7ec4f36666d731e6efb34ac4303d9501f81dcf"
+  },
+  "inputs": [
+    "vrp/candidates/README.md",
+    "vrp/candidates/frozen-designed.ails",
+    "Stage 6 design constraints in vrp-craft-experiment-plan.md"
+  ],
+  "instructions": [
+    "Supply 31 novel AILS-CANDIDATE 1 proposals for training against the frozen designed bootstrap.",
+    "Use the existing score grammar with safe, low-cost and diverse pocket, boundary, load, route-disruption and noise features.",
+    "Keep proposal generation offline from solver evaluations and held-out cases.",
+    "Compile and evaluate each proposal under the Stage 6 frozen training schedule."
+  ],
+  "design_notes": [
+    "All proposals use one rank pass per selector call and the existing feature set.",
+    "Distance ratios floor their denominator at one so coincident points keep finite scores.",
+    "Load features use customer demand as a proxy because route load and vehicle capacity are unavailable to version 1 scores.",
+    "The uniform-noise candidate shares the compiled rank strategy with the other design proposals."
+  ],
+  "proposals": [
+    {
+      "id": 1,
+      "source": "01-bounded-pocket.ails",
+      "family": "pocket",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Score anchor proximity as a share of anchor-plus-depot distance.",
+      "features": [
+        "anchor",
+        "depot"
+      ],
+      "score_tokens": 9,
+      "sha256": "c6ca70f0a6f6c4ad75fd9763a775868f1a8abccd194e5d9f02ca5f81965262e8"
+    },
+    {
+      "id": 2,
+      "source": "02-neighbor-relative-pocket.ails",
+      "family": "pocket",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Prefer a pocket whose anchor distances are short relative to existing routing legs.",
+      "features": [
+        "anchor",
+        "depot",
+        "successor"
+      ],
+      "score_tokens": 9,
+      "sha256": "365f9960088cb44be5dd01877d624a9ee50fa661c61a6fdeb9541072ba362eb6"
+    },
+    {
+      "id": 3,
+      "source": "03-same-route-pocket.ails",
+      "family": "pocket",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Combine relative anchor proximity with a modest same-route bonus.",
+      "features": [
+        "anchor",
+        "depot",
+        "same_route"
+      ],
+      "score_tokens": 13,
+      "sha256": "1f5a917c86b376e724f5a5df6bbd9791a4e87eb09e7ad792c2d95a19501a211d"
+    },
+    {
+      "id": 4,
+      "source": "04-demand-pocket-share.ails",
+      "family": "pocket",
+      "parent": "frozen-designed",
+      "anchor": "demand",
+      "strategy": "rank",
+      "rationale": "Center on the largest demand and prefer nearby customers with high demand.",
+      "features": [
+        "anchor",
+        "demand",
+        "depot"
+      ],
+      "score_tokens": 10,
+      "sha256": "0a3dfe099d7bac01fe902e844619d54cba92acf40d2c1c1b767c09976ae2fbc6"
+    },
+    {
+      "id": 5,
+      "source": "05-demand-anchor-ring.ails",
+      "family": "pocket",
+      "parent": "frozen-designed",
+      "anchor": "demand",
+      "strategy": "rank",
+      "rationale": "Favor a band around the high-demand anchor using a relative, bounded distance.",
+      "features": [
+        "anchor",
+        "depot"
+      ],
+      "score_tokens": 12,
+      "sha256": "3c6070e0f12191060ad6b582454890bb8a4c6c58a9496e06dbe06192d844f27e"
+    },
+    {
+      "id": 6,
+      "source": "06-pocket-with-savings.ails",
+      "family": "pocket",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Use bounded pocket proximity and favor customers whose removal saves a large share of depot travel.",
+      "features": [
+        "anchor",
+        "depot",
+        "saving"
+      ],
+      "score_tokens": 23,
+      "sha256": "d2cdb7599a676490bb3de14636c197910b87ab0b5c7081b2d65464b28a829506"
+    },
+    {
+      "id": 7,
+      "source": "07-long-outgoing-boundary.ails",
+      "family": "boundary",
+      "parent": "frozen-designed",
+      "anchor": "depot",
+      "strategy": "rank",
+      "rationale": "Target customers whose outgoing arc accounts for a large share of their local travel scale.",
+      "features": [
+        "depot",
+        "successor"
+      ],
+      "score_tokens": 7,
+      "sha256": "b7f208106e24ae982ee641a867ea3c047ef2446da64980b1dd91c0398e964503"
+    },
+    {
+      "id": 8,
+      "source": "08-remote-short-successor.ails",
+      "family": "boundary",
+      "parent": "frozen-designed",
+      "anchor": "depot",
+      "strategy": "rank",
+      "rationale": "Target remote customers currently attached by a short outgoing arc.",
+      "features": [
+        "depot",
+        "successor"
+      ],
+      "score_tokens": 7,
+      "sha256": "0c0f13f687ab6761cf87347d9acdf8a880f92e1531556e73d5ecad68d61515f5"
+    },
+    {
+      "id": 9,
+      "source": "09-anchor-edge-contrast.ails",
+      "family": "boundary",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Compare outgoing arc length with anchor distance to identify a possible alternate attachment.",
+      "features": [
+        "anchor",
+        "successor"
+      ],
+      "score_tokens": 9,
+      "sha256": "2056f36f411b2e351761efbd222f7193346afa905a915a303d9858c5281339e1"
+    },
+    {
+      "id": 10,
+      "source": "10-outgoing-saving-share.ails",
+      "family": "boundary",
+      "parent": "frozen-designed",
+      "anchor": "depot",
+      "strategy": "rank",
+      "rationale": "Rank removal saving relative to outgoing-arc scale so absolute route lengths carry less weight.",
+      "features": [
+        "saving",
+        "successor"
+      ],
+      "score_tokens": 11,
+      "sha256": "92c557251c85fbf4ecfbbaa98dd1e565e086693b7d6de9d3a06a4cf15772b9b6"
+    },
+    {
+      "id": 11,
+      "source": "11-boundary-pocket-intersection.ails",
+      "family": "boundary",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Require both strong outgoing-edge leverage and proximity to the anchor.",
+      "features": [
+        "anchor",
+        "depot",
+        "successor"
+      ],
+      "score_tokens": 15,
+      "sha256": "cbf3a4415c1d2c4739b7123152dbf2916b4bd567dd81d9c00327ae92a62951d8"
+    },
+    {
+      "id": 12,
+      "source": "12-single-route-unlinking.ails",
+      "family": "route disruption",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Concentrate on the anchor route and rank its customers by normalized removal saving.",
+      "features": [
+        "depot",
+        "same_route",
+        "saving"
+      ],
+      "score_tokens": 15,
+      "sha256": "355140a8abd2895c792afae819c0267a766fa164ef5b1fe68dcf48d5260af752"
+    },
+    {
+      "id": 13,
+      "source": "13-cross-route-unlinking.ails",
+      "family": "route disruption",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Favor removals outside the anchor route while prioritizing positive normalized savings.",
+      "features": [
+        "depot",
+        "same_route",
+        "saving"
+      ],
+      "score_tokens": 15,
+      "sha256": "8509a020233cf06ca6ded36389347a28732780adf0b806604d5e20894f50bf91"
+    },
+    {
+      "id": 14,
+      "source": "14-heavy-demand-release.ails",
+      "family": "load",
+      "parent": "frozen-designed",
+      "anchor": "demand",
+      "strategy": "rank",
+      "rationale": "Prioritize high demand with relative proximity as a secondary consideration.",
+      "features": [
+        "anchor",
+        "demand",
+        "depot"
+      ],
+      "score_tokens": 12,
+      "sha256": "2adf31beae99125d4aea9342881089d508f27f0517ee7d2ae1f091554a66692a"
+    },
+    {
+      "id": 15,
+      "source": "15-light-demand-pocket.ails",
+      "family": "load",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Prefer close low-demand customers to keep reinsertion comparatively flexible.",
+      "features": [
+        "anchor",
+        "demand",
+        "depot"
+      ],
+      "score_tokens": 15,
+      "sha256": "a4bc4ec4ad15928fa3e403f0fbef2c8d4a2b83ae307ccd35e690bf715e3acf01"
+    },
+    {
+      "id": 16,
+      "source": "16-saving-per-unit-load.ails",
+      "family": "load",
+      "parent": "frozen-designed",
+      "anchor": "depot",
+      "strategy": "rank",
+      "rationale": "Favor removable cost per unit of load using a scale-normalized saving numerator.",
+      "features": [
+        "demand",
+        "depot",
+        "saving"
+      ],
+      "score_tokens": 15,
+      "sha256": "bfb30d19262ea647c547f1faca547ffd77e6e2fc735aa38074d039bce7c9e909"
+    },
+    {
+      "id": 17,
+      "source": "17-remote-demand-release.ails",
+      "family": "load",
+      "parent": "frozen-designed",
+      "anchor": "depot",
+      "strategy": "rank",
+      "rationale": "Mix high demand with a preference for remote customers on short outgoing arcs.",
+      "features": [
+        "demand",
+        "depot",
+        "successor"
+      ],
+      "score_tokens": 12,
+      "sha256": "ccaf84f2ae2a76a16c8c7a24c729e096f82d2551469a0dcfe5046adbb90eda54"
+    },
+    {
+      "id": 18,
+      "source": "18-low-demand-route-pocket.ails",
+      "family": "load",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Prefer low-demand customers on the anchor route to test small within-route disruptions.",
+      "features": [
+        "anchor",
+        "demand",
+        "depot",
+        "same_route"
+      ],
+      "score_tokens": 19,
+      "sha256": "042df27a8ca1222e4d22e659b39d491678a587fd9f8e2d609736021e6602da3c"
+    },
+    {
+      "id": 19,
+      "source": "19-demand-weighted-saving-share.ails",
+      "family": "load",
+      "parent": "frozen-designed",
+      "anchor": "depot",
+      "strategy": "rank",
+      "rationale": "Relate the magnitude of released demand to the normalized removal saving.",
+      "features": [
+        "demand",
+        "depot",
+        "saving",
+        "successor"
+      ],
+      "score_tokens": 16,
+      "sha256": "92926924ebc4f9fc68de0f6e36cbbb5aaaefb137eca0b31686764798f0443663"
+    },
+    {
+      "id": 20,
+      "source": "20-near-depot-load-release.ails",
+      "family": "load",
+      "parent": "frozen-designed",
+      "anchor": "depot",
+      "strategy": "rank",
+      "rationale": "Prioritize high-demand customers with long outbound arcs relative to depot distance.",
+      "features": [
+        "demand",
+        "depot",
+        "successor"
+      ],
+      "score_tokens": 10,
+      "sha256": "3b1f063d3663f251a17acd15f30983b173d33c606e5f73281050773fc282cc36"
+    },
+    {
+      "id": 21,
+      "source": "21-alternate-route-edge.ails",
+      "family": "route disruption",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Look for long outgoing arcs near the anchor on a different route.",
+      "features": [
+        "anchor",
+        "depot",
+        "same_route",
+        "successor"
+      ],
+      "score_tokens": 19,
+      "sha256": "494b4c876bcf7553ffb245291119dad1142e00361463a75b833a99b5f560ad19"
+    },
+    {
+      "id": 22,
+      "source": "22-pocket-or-savings.ails",
+      "family": "route disruption",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Allow either a strong anchor pocket or large normalized saving to justify removal.",
+      "features": [
+        "anchor",
+        "depot",
+        "saving"
+      ],
+      "score_tokens": 19,
+      "sha256": "1579683789ab0bdd71522e9efe14e011950961f3cf916a8ca322eb03e8d80458"
+    },
+    {
+      "id": 23,
+      "source": "23-pocket-and-savings.ails",
+      "family": "route disruption",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Favor removals that combine a strong pocket match with a substantial normalized saving.",
+      "features": [
+        "anchor",
+        "depot",
+        "saving",
+        "successor"
+      ],
+      "score_tokens": 21,
+      "sha256": "da78fd323c3b0da0765915a9bc668071988318df0791dccd216b54ff4d3ec9ba"
+    },
+    {
+      "id": 24,
+      "source": "24-signed-saving-share.ails",
+      "family": "route disruption",
+      "parent": "frozen-designed",
+      "anchor": "depot",
+      "strategy": "rank",
+      "rationale": "Preserve the sign of removal saving under rounded distance while bounding the ratio.",
+      "features": [
+        "depot",
+        "saving",
+        "successor"
+      ],
+      "score_tokens": 10,
+      "sha256": "ee5551ce136e3e5ebe0e3eb74e2f1c43786c6ec5ae70e411684a5d193ce93819"
+    },
+    {
+      "id": 25,
+      "source": "25-geometric-route-disruption.ails",
+      "family": "route disruption",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Multiply normalized anchor proximity by normalized outgoing-edge length.",
+      "features": [
+        "anchor",
+        "depot",
+        "successor"
+      ],
+      "score_tokens": 15,
+      "sha256": "e8b96cc0b5aae636b1caa7e494bc8b75bb2b9a5236ccccd19b9dc3820f85ed90"
+    },
+    {
+      "id": 26,
+      "source": "26-uniform-score-control.ails",
+      "family": "noise",
+      "parent": "frozen-designed",
+      "anchor": "depot",
+      "strategy": "rank",
+      "rationale": "Use an independent seeded score per customer as a rank-strategy uniform-removal control.",
+      "features": [
+        "noise"
+      ],
+      "score_tokens": 1,
+      "sha256": "f84fcb5e85ba0d9a0759097270a9bb8a42605f9a9c0debfc3bf8da9bd09554fd"
+    },
+    {
+      "id": 27,
+      "source": "27-noisy-anchor-pocket.ails",
+      "family": "noise",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Add modest seeded noise to relative proximity to explore nearby alternate removal sets.",
+      "features": [
+        "anchor",
+        "depot",
+        "noise"
+      ],
+      "score_tokens": 11,
+      "sha256": "f3455a9f74aa483db5c7f360336975ec9a1cd3427a31bae17b48f5c85105f793"
+    },
+    {
+      "id": 28,
+      "source": "28-noisy-outgoing-boundary.ails",
+      "family": "noise",
+      "parent": "frozen-designed",
+      "anchor": "depot",
+      "strategy": "rank",
+      "rationale": "Perturb the relative outgoing-arc score to avoid repeatedly selecting the same boundary points.",
+      "features": [
+        "depot",
+        "noise",
+        "successor"
+      ],
+      "score_tokens": 11,
+      "sha256": "b194e4a066394e5184b53b66a30e6a9e15e6c9f31de7fc898a30fee28dc16ffb"
+    },
+    {
+      "id": 29,
+      "source": "29-noisy-cross-route-savings.ails",
+      "family": "noise",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Combine bounded saving with a cross-route preference and seeded random scores.",
+      "features": [
+        "depot",
+        "noise",
+        "same_route",
+        "saving"
+      ],
+      "score_tokens": 19,
+      "sha256": "8bafc4a8b0c8549601651277a3c66532583825efc526a61f3e85807042537451"
+    },
+    {
+      "id": 30,
+      "source": "30-noisy-normalized-designed.ails",
+      "family": "noise",
+      "parent": "frozen-designed",
+      "anchor": "random",
+      "strategy": "rank",
+      "rationale": "Use the bootstrap feature combination with bounded cost ratios and a small seeded tie breaker.",
+      "features": [
+        "anchor",
+        "demand",
+        "depot",
+        "noise",
+        "saving"
+      ],
+      "score_tokens": 32,
+      "sha256": "661543eaf800f3bfc4b8d436403352f6bbe562277c42d9ffd6698a99dfe55eca"
+    },
+    {
+      "id": 31,
+      "source": "31-noisy-light-load-disruption.ails",
+      "family": "noise",
+      "parent": "frozen-designed",
+      "anchor": "depot",
+      "strategy": "rank",
+      "rationale": "Probe whether randomized low-demand removals on long outgoing arcs reinsert more flexibly.",
+      "features": [
+        "demand",
+        "depot",
+        "noise",
+        "successor"
+      ],
+      "score_tokens": 16,
+      "sha256": "46356ac0435b211db5041cab6a9107d73801af00f43350d13e72a409e5a0440d"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Require both strong outgoing-edge leverage and proximity to the anchor.
+kind=designed
+strategy=rank
+anchor=random
+score=successor successor depot + 1 max / depot depot anchor + 1 max / min

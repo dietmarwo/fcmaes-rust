@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Keep the anchor pocket and favor high savings relative to depot distance.
+kind=designed
+strategy=rank
+anchor=random
+score=0 anchor log1p - saving 0 max 1 depot + / log1p 0.9 * + demand log1p 0.12 * +

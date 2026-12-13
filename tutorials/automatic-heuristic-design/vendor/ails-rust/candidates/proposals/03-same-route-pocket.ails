@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Combine relative anchor proximity with a modest same-route bonus.
+kind=designed
+strategy=rank
+anchor=random
+score=0 anchor anchor depot + 1 max / - same_route 0.35 * +

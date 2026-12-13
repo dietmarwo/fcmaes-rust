@@ -15,7 +15,7 @@ callback or serialization boundary in the expensive path: a candidate is
 decoded and scored in Rust, and independent candidates are distributed across
 native worker threads.
 
-The twenty-two applications deliberately cover different reasons for choosing
+The twenty-three applications deliberately cover different reasons for choosing
 gradient-free optimization:
 
 For a smaller on-ramp, use [`foundations/`](../foundations/): it contains
@@ -46,6 +46,7 @@ campaign end to end?”. Foundations does not change the application count.
 | [Phased-array codebook](phased-array-codebook/) | Pure-Rust direct/FFT array-factor model | hardware-quantized controls, worst-case failures, and machine-consumed register codes | CMA/DE/Bite retry + constrained MODE + MAP-Elites | accepted: peak/HPBW clears the corrected 12×10 archive gate |
 | [Bilevel energy hub](energy-hub-bilevel/) | Pure-Rust `microlp` dispatch inside each outer candidate | ratio objective, catalogue tiers, inclusion switches, named scenarios, and unequal LP work | CMA/DE/Bite retry + constrained MODE + descriptor-gated MAP-Elites + annual BiteOpt | accepted: corrected 12×10 pilot grid clears the frozen gates; full-archive retention is reported separately |
 | [Field-service routing](field-service-routing/) | Pure-Rust route decoder and forward pass | assignment/permutation plateaus, skill compatibility, task-set disruptions, and emergent fleet size | CMA/DE/Bite retry + constrained MODE + descriptor-gated MAP-Elites | rejected: native-grid coverage is 5.83% and all-holdout feasibility retention is zero |
+| [Automatic heuristic design](automatic-heuristic-design/) | Native vrp-craft fixed-fleet routing | noisy discrete search inside each objective evaluation | BiteOpt, DE, CMA-ES, GP, code replay and hybrid tuning | exploratory MAP-Elites portfolio tested on new days |
 | [Water-network scheduling](water-network-scheduling/) | `epanet-rs` stepwise hydraulics | quantized pump levels, tank-state memory, safety-override plateaus, hydraulic failures, and DDA/PDA separation | CMA/DE/Bite retry + constrained MODE + descriptor-gated MAP-Elites | rejected: coverage reaches 38%, but unseen-demand same-niche retention is only 5.34% |
 | [Truss topology and sizing](truss-sizing/) | Native linear-elastic 2-D truss FEM | exact-k topology, catalogue sections, mechanisms, conditioning, settlement, and removal reanalysis | CMA/DE/Bite retry + constrained MODE + descriptor-gated QD | rejected: both emergent pairs miss the frozen minimum per-arm coverage gate |
 | [Network coverage](network-coverage/) | Native graph/group kernel + `microlp` tiny oracle | 4,000 binary variables, certified ordinary-edge covers, implicit group pairs, and specialist-baseline comparison | certified matching/primal-dual + DE retry + MODE + marginal greedy | omitted: a Pareto front is the deliverable; marginal greedy dominates finite MODE |
@@ -1048,9 +1049,26 @@ when the simulator happens to be written in Rust.
 
 ![Diffsol optimizer selection based on sensitivity validity and the result the user needs](images/diffsol-selection.svg)
 
+## 24. Automatic heuristic design for routing
+
+A dispatcher needs new routes every day. Which parts of the search algorithm
+are worth tuning once, offline? The [automatic heuristic design tutorial](automatic-heuristic-design/README.md)
+treats a batch of fixed-fleet routing solves as one objective evaluation.
+It compares native BiteOpt, DE, CMA-ES, a Gaussian process and random search
+with archived AI-generated expressions, tunes the coefficients of one
+expression and tests a MAP-Elites portfolio on fresh days. In the bundled
+Quick run no tuned policy beat the original solver on new days, so the
+tutorial keeps the baseline and shows how to reach that decision.
+
+```bash
+cd tutorials/automatic-heuristic-design
+cargo run --locked --release -- run --profile smoke --threads 4 --out results/first
+cargo run --locked --release -- verify --threads 4 --out results/first
+```
+
 ## Additional structured workshops through Python
 
-The [truss bounds workshop](truss-bounds/README.md) and [Thomson global/local workshop](thomson-refinement/README.md) complement the 22 standalone native application workspaces. They belong to the twenty-chapter structured series run by the [optimization-jobs driver](https://github.com/dietmarwo/optimization-jobs/blob/main/tutorials/structured/README.md), use the Python bindings of fcmaes-rust, LP-IP-craft and SQP-craft, and need LP-IP-craft and SQP-craft checkouts next to this repository. They are not Cargo tutorial workspaces. Python callback performance follows the existing library-selection guidance.
+The [truss bounds workshop](truss-bounds/README.md) and [Thomson global/local workshop](thomson-refinement/README.md) complement the 23 standalone native application workspaces. They belong to the twenty-chapter structured series run by the [optimization-jobs driver](https://github.com/dietmarwo/optimization-jobs/blob/main/tutorials/structured/README.md), use the Python bindings of fcmaes-rust, LP-IP-craft and SQP-craft, and need LP-IP-craft and SQP-craft checkouts next to this repository. They are not Cargo tutorial workspaces. Python callback performance follows the existing library-selection guidance.
 
 ## CRN and CFD simulator applications
 

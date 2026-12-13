@@ -1,0 +1,6 @@
+AILS-CANDIDATE 1
+# Favor removable cost per unit of load using a scale-normalized saving numerator.
+kind=designed
+strategy=rank
+anchor=depot
+score=saving 0 max saving 0 max depot + 1 max / demand 1 + /
