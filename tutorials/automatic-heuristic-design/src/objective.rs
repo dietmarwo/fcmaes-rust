@@ -295,10 +295,9 @@ mod tests {
             .chain(std::iter::repeat_n(1, 40))
             .collect();
         let instance = Arc::new(Instance::from_euclidean(12, demand, points, true, 40).unwrap());
-        let prior: Vec<Vec<i64>> = (2_i64..=41)
-            .collect::<Vec<_>>()
-            .chunks_exact(10)
-            .map(<[i64]>::to_vec)
+        // Four routes of ten consecutive customer IDs, 2 through 41.
+        let prior: Vec<Vec<i64>> = (0..4_i64)
+            .map(|route| (2 + 10 * route..12 + 10 * route).collect())
             .collect();
         let prior_cost = check_plan(&instance, &prior, 4, None).unwrap().cost;
         Trial {
