@@ -6,6 +6,19 @@ phase, with breaking changes called out explicitly.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
+CMA-ES gains `hansen_reference`, a Rust port of Nikolaus Hansen's c-cmaes
+that matches the original generation for generation. The Python package
+supports CPython 3.14. New material: eight high-dimensional application
+examples, the IEA Wind Task 37 example and the automatic heuristic design
+tutorial. No entry below changes the result of a seeded run of 0.5.0. Two
+changes can affect Rust code that compiled against 0.5.0: `CmaesParams` has
+the new public field `hansen_reference`, so a struct literal without
+`..Default::default()` must add it, and `CmaesParams::default()` holds
+sentinels in `popsize` and `max_evaluations`. The licence expression of
+both packages becomes `MIT AND Apache-2.0`.
+
 ### Added
 
 - [Automatic heuristic design](tutorials/automatic-heuristic-design/README.md)
@@ -1262,7 +1275,11 @@ Initial crates.io bootstrap release.
   before configuring trusted publishing.
 - There was no corresponding `fcmaes-rust` 0.1.1 release on PyPI.
 
-[Unreleased]: https://github.com/dietmarwo/fcmaes-rust/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/dietmarwo/fcmaes-rust/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/dietmarwo/fcmaes-rust/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/dietmarwo/fcmaes-rust/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/dietmarwo/fcmaes-rust/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/dietmarwo/fcmaes-rust/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/dietmarwo/fcmaes-rust/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/dietmarwo/fcmaes-rust/compare/v0.1.5...v0.2.0
 [0.1.5]: https://github.com/dietmarwo/fcmaes-rust/compare/v0.1.4...v0.1.5
