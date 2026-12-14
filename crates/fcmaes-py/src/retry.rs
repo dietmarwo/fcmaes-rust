@@ -44,7 +44,7 @@ pub(crate) fn call_optimizer(
     context: &RetryContext,
     base_evaluations: u64,
 ) -> PyResult<RetryRunResult> {
-    Python::with_gil(|py| {
+    Python::attach(|py| {
         let scipy = py.import("scipy.optimize")?;
         let lower = PyArray1::from_slice(py, context.bounds.lower());
         let upper = PyArray1::from_slice(py, context.bounds.upper());
@@ -67,7 +67,7 @@ pub(crate) fn call_optimizer(
             },
         )?;
         let result = optimize.call1(py, (fun.clone_ref(py), bounds, guess, sdev, rng, store))?;
-        let tuple = result.bind(py).downcast::<pyo3::types::PyTuple>()?;
+        let tuple = result.bind(py).cast::<pyo3::types::PyTuple>()?;
         if tuple.len() < 3 {
             return Err(PyValueError::new_err(
                 "optimizer must return (x, value, evaluations)",
@@ -167,7 +167,7 @@ fn minimize_retry(
         seed,
     };
     let first_error = Mutex::new(None);
-    let result = py.allow_threads(|| {
+    let result = py.detach(|| {
         retry(&|_: &[f64]| 0.0, &bounds, &config, |_, context| {
             call_optimizer(&fun, &optimize, context, max_evaluations).unwrap_or_else(|error| {
                 *first_error
@@ -241,7 +241,7 @@ fn minimize_advanced_retry(
         ..Default::default()
     };
     let first_error = Mutex::new(None);
-    let result = py.allow_threads(|| {
+    let result = py.detach(|| {
         advanced_retry(&|_: &[f64]| 0.0, &bounds, &config, |_, context| {
             call_optimizer(&fun, &optimize, context, min_evaluations).unwrap_or_else(|error| {
                 *first_error

@@ -116,7 +116,7 @@ pub fn optimize_crfmnes<'py>(
     );
 
     let failures = FailureLog::default();
-    let result = py.allow_threads(move || {
+    let result = py.detach(move || {
         let mut opt = Crfmnes::new(fitness, &guess, sigma, &params);
         opt.optimize_batch(|rows| eval_batch(&batch_fun, rows, &failures))
     });
@@ -131,9 +131,9 @@ pub fn optimize_crfmnes<'py>(
 }
 
 /// Evaluate a decoded population through the Python batch callable, re-acquiring
-/// the GIL for the call (the loop runs under `py.allow_threads`).
+/// the GIL for the call (the loop runs under `py.detach`).
 fn eval_batch(batch_fun: &Py<PyAny>, rows: &[Vec<f64>], failures: &FailureLog) -> Vec<f64> {
-    Python::with_gil(|py| {
+    Python::attach(|py| {
         let arr = rows_to_pyarray(py, rows);
         let expected = || format!("{} floats", rows.len());
         match batch_fun.call1(py, (arr,)) {

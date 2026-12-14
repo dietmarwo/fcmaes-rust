@@ -89,7 +89,7 @@ fn query<'py>(
     if lo.len() != index.width() || hi.len() != index.width() {
         return Err(invalid("bounds must match the index dimension"));
     }
-    Ok(py.allow_threads(|| index.hits(&lo, &hi)).into_pyarray(py))
+    Ok(py.detach(|| index.hits(&lo, &hi)).into_pyarray(py))
 }
 fn batch<'py>(
     py: Python<'py>,
@@ -103,7 +103,7 @@ fn batch<'py>(
     }
     let lo: Vec<_> = low.as_array().iter().copied().collect();
     let hi: Vec<_> = high.as_array().iter().copied().collect();
-    let (offsets, ids, counts) = py.allow_threads(|| {
+    let (offsets, ids, counts) = py.detach(|| {
         let mut offsets = vec![0u64];
         let mut ids = Vec::new();
         let mut counts = Vec::new();
@@ -134,7 +134,7 @@ macro_rules! box_class {
                 let dimension = matrix.ncols();
                 let data: Vec<_> = matrix.iter().copied().collect();
                 let index = py
-                    .allow_threads(|| <$core>::try_new(&data, dimension $(, $arg)?))
+                    .detach(|| <$core>::try_new(&data, dimension $(, $arg)?))
                     .map_err(invalid)?;
                 Ok(Self { index })
             }
@@ -419,7 +419,7 @@ impl PyDe {
     /// Submit the finite objective matrix for the entire pending batch in order.
     fn tell(&mut self, py: Python<'_>, ys: F64Mat<'_>) -> PyResult<()> {
         let rows = matrix_rows(&ys);
-        py.allow_threads(|| self.inner.tell(&rows)).map_err(invalid)
+        py.detach(|| self.inner.tell(&rows)).map_err(invalid)
     }
     /// Return the current breeding decisions and objectives.
     fn population<'py>(&self, py: Python<'py>) -> Front<'py> {
@@ -456,7 +456,7 @@ impl PyDe {
 #[pyfunction]
 fn igd(py: Python<'_>, front: F64Mat<'_>, reference: F64Mat<'_>) -> PyResult<f64> {
     let (a, b) = (matrix_rows(&front), matrix_rows(&reference));
-    py.allow_threads(|| fcmaes_core::igd(&a, &b))
+    py.detach(|| fcmaes_core::igd(&a, &b))
         .map_err(|e| PyValueError::new_err(e.to_string()))
 }
 pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {

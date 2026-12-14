@@ -45,6 +45,9 @@ phase, with breaking changes called out explicitly.
   on the public Borssele lease, Python ask/tell, eight independent retries.
   Paired results of both modes and the raw retries are in
   `benchmarks/hansen-reference`.
+- Wheels of `fcmaes-rust` for CPython 3.14 on Linux x86-64, Windows x64 and
+  macOS (Intel and Apple Silicon). `requires-python` becomes `>=3.11,<3.15`;
+  until now `pip` on Python 3.14 found no installable release.
 
 ### Changed
 
@@ -72,6 +75,9 @@ phase, with breaking changes called out explicitly.
 - The optimization-jobs pin moves from `2bfa8e4` to `ded566f` (optimization-jobs main after #50) in every manifest and lockfile: the workspace and the four tutorials with a job worker; only the optimization-jobs entries change. Between the two revisions only the guide behind `get_guide` changed: it names fcmaes-core 0.5, lp-ip-craft 0.33 and sqp-craft 0.21. The job crates are still 0.5.0; the worker SDK, the job envelope, the worker protocol and the result contract are unchanged.
 - `docs/repositories.md` names the releases of 27 November 2026 (fast-cma-es 2.3.0, fcmaes-rust 0.5.0, LP-IP-craft 0.33.0, SQP-craft 0.21.0) and the new pin; `ai-context.md` says 0.5.0 is published.
 - `docs/repositories.md` is rewritten as a task-oriented overview of 22 repositories (reviewed 12 December 2026): it adds highs-rust and vrp-craft, opens with a "Where to start" table by task, and replaces the numbered sections and the embedded relationship diagram with tables of workflows and dependencies under "How they connect". The README, the documentation map and the learning paths say 22 repositories.
+- The Python binding builds on PyO3 0.30 and rust-numpy 0.30 (from 0.23),
+  which support Python 3.14. The source follows the renamed PyO3 API
+  (`Python::attach`, `Python::detach`, `cast`); the Python API is unchanged.
 
 ## [0.5.0] - 2026-11-27
 

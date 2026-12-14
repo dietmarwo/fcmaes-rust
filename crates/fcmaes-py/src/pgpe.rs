@@ -70,7 +70,7 @@ fn make_params(
 }
 
 fn eval_batch(batch_fun: &Py<PyAny>, rows: &[Vec<f64>], failures: &FailureLog) -> Vec<f64> {
-    Python::with_gil(|py| {
+    Python::attach(|py| {
         let arr = rows_to_pyarray(py, rows);
         let expected = || format!("{} floats", rows.len());
         match batch_fun.call1(py, (arr,)) {
@@ -169,7 +169,7 @@ pub fn optimize_pgpe<'py>(
     );
 
     let failures = FailureLog::default();
-    let result = py.allow_threads(move || {
+    let result = py.detach(move || {
         let mut opt = Pgpe::new(fitness, &guess, &sigma, &params);
         opt.optimize_batch(|rows| eval_batch(&batch_fun, rows, &failures))
     });

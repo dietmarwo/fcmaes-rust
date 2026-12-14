@@ -2,7 +2,7 @@
 //! `optimize_map_elites` and `diversify`, backed by `fcmaes_core::mapelites`.
 //!
 //! The `qd_fitness` callback maps `x -> (fitness, behavior_descriptor)`. The
-//! optimization loop runs under `py.allow_threads`; the callback re-acquires the
+//! optimization loop runs under `py.detach`; the callback re-acquires the
 //! GIL per call.
 
 use fcmaes_core::mapelites::{
@@ -26,7 +26,7 @@ struct PyQdFitness {
 
 impl QdFitness for PyQdFitness {
     fn eval(&mut self, x: &[f64]) -> (f64, Vec<f64>) {
-        Python::with_gil(|py| {
+        Python::attach(|py| {
             let arr = PyArray1::from_slice(py, x);
             let failed = (f64::INFINITY, vec![0.0; self.qd_dim]);
             match self.fun.call1(py, (arr,)) {
@@ -174,7 +174,7 @@ impl Archive {
         let rng = &mut self.rng;
         let lower = &self.lower;
         let upper = &self.upper;
-        py.allow_threads(|| {
+        py.detach(|| {
             map_elites(inner, &mut fit, lower, upper, &params, rng);
         });
     }
@@ -211,7 +211,7 @@ impl Archive {
         let rng = &mut self.rng;
         let lower = &self.lower;
         let upper = &self.upper;
-        let (bx, by) = py.allow_threads(|| diversify(inner, &mut fit, lower, upper, &params, rng));
+        let (bx, by) = py.detach(|| diversify(inner, &mut fit, lower, upper, &params, rng));
         PyTuple::new(
             py,
             [

@@ -193,7 +193,7 @@ fn log_failure(
 /// Objective backed by a Python callable `fun(x: np.ndarray) -> float`.
 ///
 /// `eval` re-acquires the GIL per call (optimizer loops run under
-/// `py.allow_threads`), mirroring the C++ `without_gil` + `gil_scoped_acquire`
+/// `py.detach`), mirroring the C++ `without_gil` + `gil_scoped_acquire`
 /// trampoline and avoiding a rayon/GIL deadlock. Non-finite / failed calls
 /// return `NaN`, which the core sanitizes to its large-value sentinel; the
 /// first failed call of a run is logged ([`FailureLog`]).
@@ -220,7 +220,7 @@ impl Objective for PyObjective {
     }
 
     fn eval_scalar(&self, x: &[f64]) -> f64 {
-        Python::with_gil(|py| {
+        Python::attach(|py| {
             let arr = PyArray1::from_slice(py, x);
             match self.fun.call1(py, (arr,)) {
                 Ok(v) => match v.extract::<f64>(py) {

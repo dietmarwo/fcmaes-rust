@@ -162,7 +162,8 @@ repository:
 - Rust users depend on the published `fcmaes-core` crate. Rust 1.88 is the
   minimum supported toolchain; CI checks the whole workspace with it.
 - Python users install the `fcmaes-rust` distribution and import
-  `fcmaes_rust`. Published wheels support CPython 3.11 through 3.13.
+  `fcmaes_rust`. Published wheels support CPython 3.11 through 3.14
+  (3.14 from 0.6.0).
 - `examples`, `tutorials`, and the internal native `fcmaes-gtop` source are
   GitHub-only and are not separate published packages.
 
@@ -1769,7 +1770,7 @@ reach a global optimum are not security defects.
   deterministic repair patterns.
 - `docs/buckingham-pi.md`: dimensionally valid continuous feature search,
   holdout validation, conditioning safeguards, and MODE objectives.
-- `docs/python-bindings.md`: CPython 3.11–3.13 package, callable signatures,
+- `docs/python-bindings.md`: CPython 3.11–3.14 package, callable signatures,
   result layouts, GIL behavior, and Python examples.
 - `examples/src/runner.rs`: canonical DE-to-CMA retry integration.
 - `examples/src/bin/mazda_mo.rs`: parallel constrained MODE driver.

@@ -86,7 +86,7 @@ pub fn optimize_bite_py<'py>(
     };
     validate_bite_inputs(&lower, &upper, init, &params, M).map_err(PyValueError::new_err)?;
     let obj = PyObjective::new(fun);
-    let result = py.allow_threads(move || optimize_bite(&obj, &lower, &upper, init, &params, M));
+    let result = py.detach(move || optimize_bite(&obj, &lower, &upper, init, &params, M));
     result_tuple(
         py,
         &result.x,
