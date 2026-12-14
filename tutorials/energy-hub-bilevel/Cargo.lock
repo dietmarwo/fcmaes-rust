@@ -567,7 +567,7 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 [[package]]
 name = "optimization-job-api"
 version = "0.6.0"
-source = "git+https://github.com/dietmarwo/optimization-jobs?rev=e9a1aaef79fa810f65d263f2b1e58de02e489674#e9a1aaef79fa810f65d263f2b1e58de02e489674"
+source = "git+https://github.com/dietmarwo/optimization-jobs?rev=f6719228f9f6e6f1784ddbdaf492651af97be9a3#f6719228f9f6e6f1784ddbdaf492651af97be9a3"
 dependencies = [
  "fs2",
  "libc",
@@ -579,7 +579,7 @@ dependencies = [
 [[package]]
 name = "optimization-runner"
 version = "0.6.0"
-source = "git+https://github.com/dietmarwo/optimization-jobs?rev=e9a1aaef79fa810f65d263f2b1e58de02e489674#e9a1aaef79fa810f65d263f2b1e58de02e489674"
+source = "git+https://github.com/dietmarwo/optimization-jobs?rev=f6719228f9f6e6f1784ddbdaf492651af97be9a3#f6719228f9f6e6f1784ddbdaf492651af97be9a3"
 dependencies = [
  "base64",
  "clap",

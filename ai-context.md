@@ -10,7 +10,7 @@ Since `67bd698`, the job crates `optimization-job-api` and
 `optimization-runner` (0.5.0 since the pin move to their 0.5.0 release)
 come from
 [optimization-jobs](https://github.com/dietmarwo/optimization-jobs) (#11; the
-in-repo `fcmaes-job-api` crate is gone), now at the pinned revision `e9a1aae` (optimization-jobs main after #52, release 0.6.0: on MCP 2026-07-28, `optimization-mcp` serves three skills, output schemas for three tools and the `view_result` viewer, and has an experimental file upload that is off by default; the guide behind `get_guide` names the releases of 27 November 2026; the worker SDK, the job envelope, the worker protocol and the result contract are as in 0.5.0, where command jobs may declare a JSON-lines progress file, read with `jobs progress` while they run), which adds
+in-repo `fcmaes-job-api` crate is gone), now at the pinned revision `f671922` (the head of optimization-jobs #53, after release 0.6.0: on MCP 2026-07-28, `optimization-mcp` serves three skills, output schemas for three tools and the `view_result` viewer, and has an experimental file upload that is off by default; the guide behind `get_guide` names the releases of 11 and 14 December 2026; the worker SDK, the job envelope, the worker protocol and the result contract are as in 0.5.0, where command jobs may declare a JSON-lines progress file, read with `jobs progress` while they run), which adds
 `node capabilities`, `jobs execution JOB_ID`, opt-in trusted local command
 jobs with verified binary file transfer, and explicitly placed jobs on SSH
 nodes, all through the CLI. The pins up to `v0.3.0`
