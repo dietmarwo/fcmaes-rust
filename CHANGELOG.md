@@ -6,6 +6,19 @@ phase, with breaking changes called out explicitly.
 
 ## [Unreleased]
 
+### Changed
+
+- The optimization-jobs pin moves from `ded566f` to `e9a1aae`
+  (optimization-jobs main after #52, release 0.6.0) in every manifest and
+  lockfile: the workspace and the four tutorials with a job worker. The job
+  crates become 0.6.0, and the lockfiles gain `base64`, `hmac` and `subtle`
+  for the runner's upload state; no other package changes. On MCP
+  2026-07-28 the `optimization-mcp` built here serves three skills, output
+  schemas for three tools and `view_result`, its sixteenth general tool, and
+  has an experimental file upload that is off by default. The worker SDK, the
+  job envelope, the worker protocol and the result contract are unchanged.
+  `ai-context.md` and `docs/job-api/models.md` name the new revision.
+
 ## [0.6.0] - 2026-12-14
 
 CMA-ES gains `hansen_reference`, a Rust port of Nikolaus Hansen's c-cmaes

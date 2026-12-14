@@ -10,7 +10,7 @@ Since `67bd698`, the job crates `optimization-job-api` and
 `optimization-runner` (0.5.0 since the pin move to their 0.5.0 release)
 come from
 [optimization-jobs](https://github.com/dietmarwo/optimization-jobs) (#11; the
-in-repo `fcmaes-job-api` crate is gone), now at the pinned revision `ded566f` (optimization-jobs main after #50; the guide behind `get_guide` names the releases of 27 November 2026, and the other shared files equal those of the 0.5.0 release merge `2bfa8e4`: command jobs may declare a JSON-lines progress file, read with `jobs progress` while they run; job and worker protocols are as in 0.4.0), which adds
+in-repo `fcmaes-job-api` crate is gone), now at the pinned revision `e9a1aae` (optimization-jobs main after #52, release 0.6.0: on MCP 2026-07-28, `optimization-mcp` serves three skills, output schemas for three tools and the `view_result` viewer, and has an experimental file upload that is off by default; the guide behind `get_guide` names the releases of 27 November 2026; the worker SDK, the job envelope, the worker protocol and the result contract are as in 0.5.0, where command jobs may declare a JSON-lines progress file, read with `jobs progress` while they run), which adds
 `node capabilities`, `jobs execution JOB_ID`, opt-in trusted local command
 jobs with verified binary file transfer, and explicitly placed jobs on SSH
 nodes, all through the CLI. The pins up to `v0.3.0`
@@ -852,10 +852,10 @@ client with absolute paths, for example Claude Code:
 claude mcp add fcmaes-jobs -- "$PWD/target/release/optimization-mcp" --root "$JOB_NODE"
 ```
 
-Its fifteen tools (`get_guide`, `describe_node`, `describe_worker`,
+Its sixteen general tools (`get_guide`, `describe_node`, `describe_worker`,
 `validate_job`, `put_input`, `submit_job`, `get_job`, `wait_job`,
 `get_result`, `get_events`, `get_artifact`, `list_jobs`, `cancel_job`,
-`kill_job`, `repair_job`) drive the runner CLI, whose rules apply unchanged. `get_result` returns a summary
+`kill_job`, `repair_job`, `view_result`) drive the runner CLI, whose rules apply unchanged. `get_result` returns a summary
 without points; pass `tasks` (task IDs) for complete records.
 `get_artifact` reads [artifacts](https://github.com/dietmarwo/optimization-jobs/blob/main/docs/job-api.md#artifacts),
 also while the job runs: `results` and the files a worker declared (the
