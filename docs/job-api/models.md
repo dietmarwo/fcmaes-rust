@@ -15,7 +15,7 @@ optimizer and check of the stock worker.
 fcmaes-job-worker = { git = "https://github.com/dietmarwo/fcmaes-rust" }
 # The same revision as fcmaes-rust's root Cargo.toml pins; another source or
 # revision would be a second, incompatible copy of the crate.
-optimization-job-api = { git = "https://github.com/dietmarwo/optimization-jobs", rev = "e9a1aaef79fa810f65d263f2b1e58de02e489674" }
+optimization-job-api = { git = "https://github.com/dietmarwo/optimization-jobs", rev = "f6719228f9f6e6f1784ddbdaf492651af97be9a3" }
 serde_json = "1"
 ```
 
