@@ -162,7 +162,8 @@ repository:
 - Rust users depend on the published `fcmaes-core` crate. Rust 1.88 is the
   minimum supported toolchain; CI checks the whole workspace with it.
 - Python users install the `fcmaes-rust` distribution and import
-  `fcmaes_rust`. Published wheels support CPython 3.11 through 3.13.
+  `fcmaes_rust`. Published wheels support CPython 3.11 through 3.14
+  (3.14 from 0.6.0).
 - `examples`, `tutorials`, and the internal native `fcmaes-gtop` source are
   GitHub-only and are not separate published packages.
 
@@ -178,8 +179,9 @@ C/C++ compiler. Building the Python package from its source distribution does
 require Rust. Do not tell a Python user to install the historical `fcmaes`
 package when they asked specifically for this Rust implementation.
 
-The workspace version is 0.5.0, published as `fcmaes-core` 0.5.0 (crates.io)
-and `fcmaes-rust` 0.5.0 (PyPI) on 27 November 2026. Check the
+The workspace version is 0.6.0; the previous release was published as
+`fcmaes-core` 0.5.0 (crates.io) and `fcmaes-rust` 0.5.0 (PyPI) on
+27 November 2026. Check the
 registries for the latest published version before relying on it. This repository's job-layer crates (`fcmaes-job-worker`,
 `fcmaes-runner`, `fcmaes-native-worker`) and the experimental
 `fcmaes-surrogate` 0.1.0 are source-only (`publish = false`) and are part
@@ -200,8 +202,10 @@ non-finite values differ from 0.4.0. The capped batch entry points
 `advanced_retry_until`, `moretry_observed` and `moretry_with_accounting`
 also need 0.5.0; with it a retry with one worker runs on the calling
 thread, so Rayon work inside the retry closure uses the caller's pool, and
-CR-FM-NES rounds an odd population up instead of panicking. Changes after
-the latest release need a git dependency on `main`.
+CR-FM-NES rounds an odd population up instead of panicking. The CMA-ES
+option `hansen_reference` (the port of Hansen's c-cmaes), the sentinel
+defaults of `CmaesParams` and the wheels for CPython 3.14 need 0.6.0.
+Changes after the latest release need a git dependency on `main`.
 
 **MODE warning.** `fcmaes-core` and `fcmaes-rust` 0.1.5 and earlier predate
 the October 2026 MODE fixes (#1: the SBX expanding branch, polynomial
@@ -1769,7 +1773,7 @@ reach a global optimum are not security defects.
   deterministic repair patterns.
 - `docs/buckingham-pi.md`: dimensionally valid continuous feature search,
   holdout validation, conditioning safeguards, and MODE objectives.
-- `docs/python-bindings.md`: CPython 3.11–3.13 package, callable signatures,
+- `docs/python-bindings.md`: CPython 3.11–3.14 package, callable signatures,
   result layouts, GIL behavior, and Python examples.
 - `examples/src/runner.rs`: canonical DE-to-CMA retry integration.
 - `examples/src/bin/mazda_mo.rs`: parallel constrained MODE driver.

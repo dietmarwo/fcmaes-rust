@@ -98,7 +98,7 @@ pub fn optimize_jso<'py>(
     let mut opt = build(dim, &lower, &upper, &params)?;
     let obj = PyObjective::new(fun);
 
-    let result = py.allow_threads(move || {
+    let result = py.detach(move || {
         if workers == 1 {
             opt.optimize(&obj)
         } else {

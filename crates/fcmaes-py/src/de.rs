@@ -161,7 +161,7 @@ pub fn optimize_de<'py>(
     );
     let obj = PyObjective::new(fun);
 
-    let result = py.allow_threads(move || {
+    let result = py.detach(move || {
         let mut opt = De::new(fitness, &guess, &sigma, ints, &params);
         opt.optimize(&obj)
     });

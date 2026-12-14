@@ -192,7 +192,7 @@ pub fn optimize_acma<'py>(
     check_hansen_params(&params, dim, &sigma)?;
     let obj = PyObjective::new(fun);
 
-    let result = py.allow_threads(move || {
+    let result = py.detach(move || {
         let mut opt = Cmaes::new(fitness, &guess, &sigma, &params);
         opt.optimize(&obj, workers)
     });

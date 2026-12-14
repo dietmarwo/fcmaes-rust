@@ -307,8 +307,9 @@ print(fcmaes_rust.phase1_build_info())
 ```
 
 A compatible prebuilt wheel requires neither a local Rust toolchain nor a
-C/C++ compiler. Published wheels support CPython 3.11 through 3.13. Building
-the Python package from its source distribution does require Rust.
+C/C++ compiler. Published wheels support CPython 3.11 through 3.14 (3.14
+from 0.6.0). Building the Python package from its source distribution does
+require Rust.
 
 ### Install from source
 
@@ -318,7 +319,7 @@ needed only for the Python package. Requirements:
 - git and Rust 1.88 or newer (`rustup` from https://rustup.rs). Rust 1.88 is
   the tested minimum for the edition-2024 source and the locked dependency
   set; CI checks it explicitly.
-- For the Python package: CPython 3.11 to 3.13, `pip`, and the build backend
+- For the Python package: CPython 3.11 to 3.14, `pip`, and the build backend
   `maturin` (installed automatically by `pip install .`).
 
 Our own dependencies are fetched by Cargo, so no second checkout is needed:

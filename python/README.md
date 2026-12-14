@@ -22,8 +22,8 @@ Not yet in a PyPI release (build from the repository): `ArchiveDE`,
 python -m pip install fcmaes-rust
 ```
 
-The initial release supports CPython 3.11 through 3.13 on the platforms for
-which wheels are listed on PyPI.
+Wheels support CPython 3.11 through 3.14 (3.14 from 0.6.0) on the platforms
+for which wheels are listed on PyPI.
 
 To build from source, install Rust 1.88 or newer (https://rustup.rs), then
 either let pip build the source distribution

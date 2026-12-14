@@ -22,7 +22,7 @@ struct PyMultiObjective {
 
 impl MultiObjective for PyMultiObjective {
     fn eval(&self, x: &[f64]) -> Vec<f64> {
-        Python::with_gil(|py| call_vector(py, &self.fun, x, self.width, &self.failures))
+        Python::attach(|py| call_vector(py, &self.fun, x, self.width, &self.failures))
     }
 }
 
@@ -209,13 +209,13 @@ fn minimize_moretry(
     };
     let first_error = Mutex::new(None);
     let result = py
-        .allow_threads(|| {
+        .detach(|| {
             moretry(
                 &objective,
                 &bounds,
                 &config,
                 |weighted: &WeightedObjective<'_, PyMultiObjective>, context| {
-                    let callback = Python::with_gil(|py| {
+                    let callback = Python::attach(|py| {
                         Py::new(
                             py,
                             PyWeightedObjective {

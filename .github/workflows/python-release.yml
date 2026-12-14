@@ -32,11 +32,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Build CPython 3.11-3.13 manylinux wheels
+      # The interpreters are listed: with PyO3 0.30, --find-interpreter also
+      # builds a free-threaded cp314t wheel, which no job installs or tests.
+      # PyPy 3.11 stays because 0.5.0 published that wheel.
+      - name: Build CPython 3.11-3.14 and PyPy 3.11 manylinux wheels
         uses: PyO3/maturin-action@v1
         with:
           target: x86_64
-          args: --release --locked --out dist --find-interpreter
+          args: >-
+            --release --locked --out dist
+            -i python3.11 python3.12 python3.13 python3.14 pypy3.11
           manylinux: auto
       - uses: actions/upload-artifact@v6
         with:
@@ -49,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -74,7 +79,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -108,7 +113,7 @@ jobs:
             target: x86_64
           - runner: macos-latest
             target: aarch64
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     runs-on: ${{ matrix.platform.runner }}
     steps:
       - uses: actions/checkout@v6

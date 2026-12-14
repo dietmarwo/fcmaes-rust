@@ -61,7 +61,7 @@ pub fn optimize_da_py<'py>(
         runid,
     };
     let obj = PyObjective::new(fun);
-    let result = py.allow_threads(move || optimize_da(&obj, &guess, lower, upper, &params));
+    let result = py.detach(move || optimize_da(&obj, &guess, lower, upper, &params));
     result_tuple(
         py,
         &result.x,

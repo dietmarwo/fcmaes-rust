@@ -240,7 +240,7 @@ outside native arrays.
 
 ## GIL and parallelism
 
-Optimizer loops execute under `py.allow_threads`. Each Python objective call
+Optimizer loops execute under `py.detach`. Each Python objective call
 constructs a NumPy vector and reacquires the GIL. Consequently:
 
 - Native Rust objectives scale across retry workers without the GIL.
